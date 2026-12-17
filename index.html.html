@@ -1,0 +1,3623 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天機命理館｜八字四柱與紫微斗數排盤測算</title>
+  <meta name="description" content="免費線上八字四柱與紫微斗數排盤工具，支援國農曆換算、五行雷達圖、大運流年詳解與三方四正分析，免註冊且不收集個人資料。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    /* ==================== THEME TOKENS ==================== */
+    :root,
+    [data-theme="light"] {
+      --bg-page: #F7F2E8;
+      --bg-header: rgba(249, 245, 236, 0.88);
+      --bg-card: #FFFDF9;
+      --bg-card-elevated: #FFFFFF;
+      --bg-subtle: #F4EDE0;
+      --bg-subtle-hover: #ECE2CE;
+      --bg-input: #FFFDF9;
+      --border-warm: #E2D5BE;
+      --border-soft: #EFE6D5;
+      --border-gold: #C29D54;
+      --ink-main: #211C19;
+      --ink-secondary: #4D443C;
+      --ink-muted: #786D61;
+      --accent-red: #A83228;
+      --accent-red-hover: #8C261D;
+      --accent-red-soft: #FDEEEB;
+      --accent-gold: #A07B34;
+      --accent-gold-soft: #FAF1DF;
+      --accent-jade: #236B57;
+      --accent-jade-soft: #E9F5F0;
+      --grid-frame-bg: #D5C4A6;
+      --palace-bg: #FFFDF9;
+      --palace-hover: #FFF7E8;
+      --palace-sel-bg: #FFF1EE;
+      --palace-opp-bg: #FEF6E4;
+      --palace-tri-bg: #EBF7F2;
+      --center-grad: linear-gradient(155deg, #FFFDF9 0%, #F6ECDA 55%, #EFE2C9 100%);
+      --center-card-bg: rgba(255, 253, 249, 0.86);
+      --shadow-card: 0 4px 20px -4px rgba(58, 42, 20, 0.08), 0 1px 3px rgba(58, 42, 20, 0.04);
+      --shadow-grid: 0 10px 30px -8px rgba(58, 42, 20, 0.14);
+      --dot-pattern: rgba(160, 123, 52, 0.09);
+      --ambient-glow: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(194, 157, 84, 0.16), transparent 70%);
+
+      /* Five Elements (Light) */
+      --el-wood: #1F7249;  --el-wood-bg: #E6F5ED;  --el-wood-bd: #B2DFC7;
+      --el-fire: #B83128;  --el-fire-bg: #FDECEB;  --el-fire-bd: #F3BAB6;
+      --el-earth: #9C671F; --el-earth-bg: #FBF2E1; --el-earth-bd: #E8CDA0;
+      --el-metal: #7F6728; --el-metal-bg: #F3F0E7; --el-metal-bd: #D6CCB3;
+      --el-water: #21598A; --el-water-bg: #E8F2FA; --el-water-bd: #B5D2EB;
+
+      /* Star colors */
+      --star-major: #A83228;
+      --star-ausp: #235886;
+      --star-mal: #734E6B;
+      --chart-grid: #E4D7C0;
+      --chart-label: #3B322B;
+      --chart-fill: rgba(168, 50, 40, 0.16);
+      --chart-stroke: #A83228;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #11131A;
+      --bg-header: rgba(17, 19, 26, 0.88);
+      --bg-card: #181B25;
+      --bg-card-elevated: #1D212E;
+      --bg-subtle: #222636;
+      --bg-subtle-hover: #2A3044;
+      --bg-input: #141720;
+      --border-warm: #2F3548;
+      --border-soft: #262B3B;
+      --border-gold: #B6924D;
+      --ink-main: #F3EDE2;
+      --ink-secondary: #CFC6B8;
+      --ink-muted: #938B80;
+      --accent-red: #D65347;
+      --accent-red-hover: #E06458;
+      --accent-red-soft: rgba(214, 83, 71, 0.16);
+      --accent-gold: #D9B466;
+      --accent-gold-soft: rgba(217, 180, 102, 0.14);
+      --accent-jade: #46A88B;
+      --accent-jade-soft: rgba(70, 168, 139, 0.15);
+      --grid-frame-bg: #2C3142;
+      --palace-bg: #191D28;
+      --palace-hover: #222736;
+      --palace-sel-bg: #2C1D22;
+      --palace-opp-bg: #29241B;
+      --palace-tri-bg: #192926;
+      --center-grad: linear-gradient(155deg, #1D2130 0%, #151824 60%, #11141F 100%);
+      --center-card-bg: rgba(24, 27, 37, 0.84);
+      --shadow-card: 0 8px 28px -6px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-grid: 0 14px 36px -8px rgba(0, 0, 0, 0.55);
+      --dot-pattern: rgba(217, 180, 102, 0.08);
+      --ambient-glow: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(217, 180, 102, 0.12), transparent 70%);
+
+      /* Five Elements (Dark) */
+      --el-wood: #5CD098;  --el-wood-bg: rgba(92, 208, 152, 0.13);  --el-wood-bd: rgba(92, 208, 152, 0.32);
+      --el-fire: #F06E63;  --el-fire-bg: rgba(240, 110, 99, 0.14);  --el-fire-bd: rgba(240, 110, 99, 0.34);
+      --el-earth: #E2B05E; --el-earth-bg: rgba(226, 176, 94, 0.14); --el-earth-bd: rgba(226, 176, 94, 0.32);
+      --el-metal: #D9CCA8; --el-metal-bg: rgba(217, 204, 168, 0.13);--el-metal-bd: rgba(217, 204, 168, 0.3);
+      --el-water: #69B3F0; --el-water-bg: rgba(105, 179, 240, 0.14);--el-water-bd: rgba(105, 179, 240, 0.32);
+
+      /* Star colors */
+      --star-major: #F07368;
+      --star-ausp: #74B5EB;
+      --star-mal: #C595BD;
+      --chart-grid: #32384D;
+      --chart-label: #E5DDD0;
+      --chart-fill: rgba(217, 180, 102, 0.2);
+      --chart-stroke: #D9B466;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-image: var(--ambient-glow), radial-gradient(var(--dot-pattern) 1px, transparent 1px);
+      background-size: 100% 420px, 24px 24px;
+      background-repeat: no-repeat, repeat;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-serif-tc {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", "Georgia", serif;
+    }
+
+    /* Thematic surfaces */
+    .surface-header {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-warm);
+    }
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      box-shadow: var(--shadow-card);
+    }
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+    }
+    .ornate-card {
+      position: relative;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      box-shadow: var(--shadow-card);
+    }
+    .ornate-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(194, 157, 84, 0.35), transparent 35%, transparent 65%, rgba(194, 157, 84, 0.25));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .form-control {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-warm);
+      color: var(--ink-main);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-red);
+      box-shadow: 0 0 0 3px var(--accent-red-soft);
+    }
+
+    /* Five elements colors */
+    .el-wood  { color: var(--el-wood); }
+    .el-fire  { color: var(--el-fire); }
+    .el-earth { color: var(--el-earth); }
+    .el-metal { color: var(--el-metal); }
+    .el-water { color: var(--el-water); }
+
+    .bg-el-wood  { background-color: var(--el-wood-bg);  border-color: var(--el-wood-bd);  color: var(--el-wood); }
+    .bg-el-fire  { background-color: var(--el-fire-bg);  border-color: var(--el-fire-bd);  color: var(--el-fire); }
+    .bg-el-earth { background-color: var(--el-earth-bg); border-color: var(--el-earth-bd); color: var(--el-earth); }
+    .bg-el-metal { background-color: var(--el-metal-bg); border-color: var(--el-metal-bd); color: var(--el-metal); }
+    .bg-el-water { background-color: var(--el-water-bg); border-color: var(--el-water-bd); color: var(--el-water); }
+
+    /* Zi Wei 4x4 Palace Grid */
+    .zw-outer-frame {
+      padding: 6px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--border-gold), var(--border-warm) 50%, var(--border-gold));
+      box-shadow: var(--shadow-grid);
+    }
+
+    .zw-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(172px, auto));
+      gap: 4px;
+      background-color: var(--grid-frame-bg);
+      border-radius: 13px;
+      padding: 4px;
+      position: relative;
+    }
+
+    @media (max-width: 640px) {
+      .zw-outer-frame { padding: 4px; border-radius: 14px; }
+      .zw-grid {
+        grid-template-rows: repeat(4, minmax(116px, auto));
+        gap: 3px;
+        padding: 3px;
+        border-radius: 10px;
+      }
+    }
+
+    .zw-palace {
+      background-color: var(--palace-bg);
+      border-radius: 8px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      border: 1.5px solid transparent;
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+    }
+
+    .zw-palace:hover {
+      background-color: var(--palace-hover);
+      border-color: var(--border-gold);
+      transform: translateY(-1px);
+    }
+
+    .zw-palace.is-selected {
+      background-color: var(--palace-sel-bg);
+      border-color: var(--accent-red);
+      box-shadow: inset 0 0 0 1px var(--accent-red), 0 4px 12px rgba(168, 50, 40, 0.16);
+    }
+
+    .zw-palace.is-opposite {
+      background-color: var(--palace-opp-bg);
+      border-color: var(--border-gold);
+    }
+
+    .zw-palace.is-trine {
+      background-color: var(--palace-tri-bg);
+      border-color: var(--accent-jade);
+    }
+
+    .zw-center {
+      grid-column: 2 / 4;
+      grid-row: 2 / 4;
+      background: var(--center-grad);
+      border-radius: 10px;
+      border: 1px solid var(--border-warm);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .sihua-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      line-height: 1;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-left: 3px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+    .sihua-lu   { background: linear-gradient(135deg, #218E66, #176B4C); color: #fff; }
+    .sihua-quan { background: linear-gradient(135deg, #C83E34, #9E2920); color: #fff; }
+    .sihua-ke   { background: linear-gradient(135deg, #2C73B5, #1D558B); color: #fff; }
+    .sihua-ji   { background: linear-gradient(135deg, #6F4B85, #513363); color: #fff; }
+    .sihua-limit {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 9px; line-height: 1; padding: 2px 3px; border-radius: 3px;
+      font-weight: 700; margin-left: 2px; background: #1D63B8; color: #fff;
+    }
+    .sihua-year {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 9px; line-height: 1; padding: 2px 3px; border-radius: 3px;
+      font-weight: 700; margin-left: 2px; background: #9C2B6F; color: #fff;
+    }
+    .zw-seg-btn {
+      padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 600;
+      transition: all 0.16s ease; color: var(--ink-secondary);
+    }
+    .zw-seg-btn.active {
+      background: var(--accent-red); color: #fff; box-shadow: 0 2px 6px rgba(168,50,40,0.22);
+    }
+
+    /* Tabs */
+    .tab-btn {
+      position: relative;
+      transition: all 0.2s ease;
+      color: var(--ink-secondary);
+    }
+    .tab-btn:hover:not(.active) {
+      background-color: var(--bg-subtle);
+      color: var(--ink-main);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-red), #8E251D);
+      color: #FFFDF9;
+      box-shadow: 0 4px 12px rgba(168, 50, 40, 0.28);
+    }
+
+    /* Da Yun Cards */
+    .dayun-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      transition: all 0.18s ease;
+    }
+    .dayun-card:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-gold);
+      transform: translateY(-1px);
+    }
+    .dayun-card.active {
+      border-color: var(--accent-red);
+      background-color: var(--accent-red-soft);
+      box-shadow: 0 4px 12px rgba(168, 50, 40, 0.14);
+    }
+
+    .liunian-btn {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .liunian-btn:hover {
+      border-color: var(--border-gold);
+      background-color: var(--bg-subtle-hover);
+      transform: translateY(-1px);
+    }
+    .liunian-btn.active {
+      border: 1.5px solid var(--accent-red);
+      background-color: var(--accent-red-soft);
+      box-shadow: 0 3px 10px rgba(168, 50, 40, 0.16);
+    }
+
+    /* Seal Emblem */
+    .seal-emblem {
+      background: linear-gradient(145deg, #BA3A2E, #8C231B);
+      box-shadow: inset 0 0 0 1.5px rgba(246, 224, 176, 0.45), 0 3px 10px rgba(140, 35, 27, 0.3);
+    }
+
+    /* Pillar Medallion */
+    .pillar-glyph {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border-width: 1px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    @media (max-width: 640px) {
+      .pillar-glyph { width: 44px; height: 44px; border-radius: 11px; }
+    }
+
+    /* Toast animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to   { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Smooth panel fade */
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .panel-animate {
+      animation: panelFade 0.24s ease;
+    }
+
+    @media print {
+      header, nav, #birthForm, .preset-btn, #savedRecordsWrap, #toast, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      .ornate-card, .surface-card, .zw-outer-frame {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      #panel-ziwei, #panel-bazi, #panel-analysis {
+        display: block !important;
+        margin-bottom: 18px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-300/40">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 surface-header backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl seal-emblem text-amber-100 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3a4.5 4.5 0 0 0 0 9 4.5 4.5 0 0 1 0 9" />
+            <circle cx="12" cy="7.5" r="1.15" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="16.5" r="1.15" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif-tc text-lg sm:text-xl font-black tracking-wider truncate" style="color: var(--ink-main);">
+              天機命理館
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide"
+              style="background: var(--accent-jade-soft); color: var(--accent-jade); border: 1px solid var(--el-wood-bd);">
+              免費公開版・免註冊
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs truncate" style="color: var(--ink-muted);">
+            八字四柱・紫微斗數雙系統專業排盤
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnThemeToggle" type="button" title="切換宣紙素雅 / 玄夜星盤主題"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition"
+          style="background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border-warm);">
+          <i id="themeIcon" data-lucide="moon" class="w-3.5 h-3.5"></i>
+          <span id="themeLabel" class="hidden sm:inline">玄夜模式</span>
+        </button>
+        <button id="btnRandom" type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition"
+          style="background: var(--bg-card); color: var(--ink-secondary); border: 1px solid var(--border-warm);">
+          <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">隨機測試</span>
+        </button>
+        <button id="btnSaveRecord" type="button" title="儲存此命盤至本機瀏覽器紀錄"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition"
+          style="background: var(--bg-card); color: var(--ink-secondary); border: 1px solid var(--border-warm);">
+          <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">儲存</span>
+        </button>
+        <button id="btnShareLink" type="button" title="複製可分享給親友的排盤連結"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition"
+          style="background: var(--bg-card); color: var(--ink-secondary); border: 1px solid var(--border-warm);">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">分享連結</span>
+        </button>
+        <button id="btnPrint" type="button" title="列印或另存為 PDF 命書"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition"
+          style="background: var(--bg-card); color: var(--ink-secondary); border: 1px solid var(--border-warm);">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span class="hidden lg:inline">列印</span>
+        </button>
+                <button id="btnCopySummary" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-amber-50 transition shadow-sm"
+          style="background: linear-gradient(135deg, #2D2622, #1D1815); border: 1px solid rgba(194,157,84,0.45);">
+          <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span>複製命盤</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-5">
+
+    <!-- Birth Data Input Panel -->
+    <section class="ornate-card rounded-2xl p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-5 rounded-full" style="background: linear-gradient(180deg, var(--accent-red), var(--border-gold));"></span>
+          <h2 class="font-serif-tc text-base sm:text-lg font-bold tracking-wide" style="color: var(--ink-main);">生辰資訊輸入</h2>
+        </div>
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span style="color: var(--ink-muted);">快速範例：</span>
+          <button type="button" data-preset="default" class="preset-btn px-2.5 py-1 rounded-full font-medium transition"
+            style="background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border-warm);">1995/08/18 巳時女</button>
+          <button type="button" data-preset="male1988" class="preset-btn px-2.5 py-1 rounded-full font-medium transition"
+            style="background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border-warm);">1988/03/24 午時男</button>
+          <button type="button" data-preset="now" class="preset-btn px-2.5 py-1 rounded-full font-medium transition"
+            style="background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border-warm);">今日即時盤</button>
+        </div>
+      </div>
+
+      <form id="birthForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+        <!-- Name -->
+        <div class="lg:col-span-2">
+          <label for="inputName" class="block text-xs font-medium mb-1.5" style="color: var(--ink-muted);">姓名 / 稱呼</label>
+          <input id="inputName" type="text" value="林清雅" maxlength="20" placeholder="輸入姓名"
+            class="form-control w-full px-3 py-2 text-sm rounded-xl" />
+        </div>
+
+        <!-- Gender -->
+        <div class="lg:col-span-2">
+          <label class="block text-xs font-medium mb-1.5" style="color: var(--ink-muted);">性別</label>
+          <div class="grid grid-cols-2 rounded-xl overflow-hidden p-0.5" style="background: var(--bg-subtle); border: 1px solid var(--border-warm);">
+            <button type="button" id="genderMale" class="py-1.5 text-sm font-medium rounded-lg transition">男・乾造</button>
+            <button type="button" id="genderFemale" class="py-1.5 text-sm font-medium rounded-lg transition">女・坤造</button>
+          </div>
+        </div>
+
+        <!-- Calendar Type -->
+        <div class="lg:col-span-2">
+          <label class="block text-xs font-medium mb-1.5" style="color: var(--ink-muted);">曆法類型</label>
+          <div class="grid grid-cols-2 rounded-xl overflow-hidden p-0.5" style="background: var(--bg-subtle); border: 1px solid var(--border-warm);">
+            <button type="button" id="calSolar" class="py-1.5 text-sm font-medium rounded-lg transition">國曆</button>
+            <button type="button" id="calLunar" class="py-1.5 text-sm font-medium rounded-lg transition">農曆</button>
+          </div>
+        </div>
+
+        <!-- Year / Month / Day -->
+        <div class="sm:col-span-2 lg:col-span-3 grid grid-cols-3 gap-2">
+          <div>
+            <label for="inputYear" class="block text-xs font-medium mb-1.5" style="color: var(--ink-muted);">出生年</label>
+            <select id="inputYear" class="form-control w-full px-2 py-2 text-sm rounded-xl"></select>
+          </div>
+          <div>
+            <label for="inputMonth" class="block text-xs font-medium mb-1.5" style="color: var(--ink-muted);">月</label>
+            <select id="inputMonth" class="form-control w-full px-2 py-2 text-sm rounded-xl"></select>
+          </div>
+          <div>
+            <label for="inputDay" class="block text-xs font-medium mb-1.5" style="color: var(--ink-muted);">日</label>
+            <select id="inputDay" class="form-control w-full px-2 py-2 text-sm rounded-xl"></select>
+          </div>
+        </div>
+
+        <!-- Birth Hour -->
+        <div class="lg:col-span-2">
+          <label for="inputHour" class="block text-xs font-medium mb-1.5" style="color: var(--ink-muted);">出生時辰</label>
+          <select id="inputHour" class="form-control w-full px-2.5 py-2 text-sm rounded-xl"></select>
+        </div>
+
+        <!-- Submit -->
+        <div class="lg:col-span-1">
+          <button type="submit"
+            class="w-full py-2 px-3 rounded-xl text-white text-sm font-semibold shadow-sm transition hover:opacity-95 active:scale-[0.98] flex items-center justify-center gap-1"
+            style="background: linear-gradient(135deg, var(--accent-red), #8A241C);">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>排盤</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Leap Month Checkbox + Live Conversion Summary Strip -->
+      <div class="mt-4 pt-3.5 flex flex-wrap items-center justify-between gap-2.5 text-xs sm:text-sm" style="border-top: 1px dashed var(--border-warm);">
+        <div id="leapMonthWrap" class="hidden items-center gap-2 px-3 py-1 rounded-lg"
+          style="background: var(--accent-gold-soft); color: var(--accent-gold); border: 1px solid var(--border-gold);">
+          <input id="inputLeap" type="checkbox" class="rounded accent-[#A83228]" />
+          <label for="inputLeap" class="cursor-pointer font-medium">閏月（若該年有此閏月）</label>
+        </div>
+        <div id="conversionStrip" class="flex flex-wrap items-center gap-2" style="color: var(--ink-secondary);">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Local Saved Charts History (Client-side only, privacy-preserving) -->
+      <div id="savedRecordsWrap" class="hidden mt-3 pt-3 flex-wrap items-center gap-2 text-xs" style="border-top: 1px solid var(--border-soft);">
+        <span class="inline-flex items-center gap-1 font-semibold" style="color: var(--ink-muted);">
+          <i data-lucide="history" class="w-3.5 h-3.5"></i>已存命盤：
+        </span>
+        <div id="savedRecordsList" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="surface-card flex items-center gap-2 p-1.5 rounded-2xl overflow-x-auto">
+      <button type="button" data-tab="ziwei" class="tab-btn active flex-1 min-w-[120px] py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+        <i data-lucide="compass" class="w-4 h-4"></i>
+        <span>紫微斗數命盤</span>
+      </button>
+      <button type="button" data-tab="bazi" class="tab-btn flex-1 min-w-[120px] py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+        <i data-lucide="columns-4" class="w-4 h-4"></i>
+        <span>八字四柱排盤</span>
+      </button>
+      <button type="button" data-tab="analysis" class="tab-btn flex-1 min-w-[120px] py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+        <i data-lucide="scroll-text" class="w-4 h-4"></i>
+        <span>命格綜合解析</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: ZI WEI DOU SHU ==================== -->
+    <section id="panel-ziwei" class="panel-animate space-y-4">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <!-- Left/Main: 4x4 Traditional Chart -->
+        <div class="xl:col-span-8">
+          <div class="surface-card rounded-xl p-2.5 mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Scope Switcher -->
+              <div class="inline-flex items-center p-0.5 rounded-lg" style="background: var(--bg-subtle); border: 1px solid var(--border-warm);">
+                <button type="button" data-zwscope="natal" class="zw-scope-btn zw-seg-btn active">本命盤</button>
+                <button type="button" data-zwscope="daxian" class="zw-scope-btn zw-seg-btn">大限盤</button>
+                <button type="button" data-zwscope="liunian" class="zw-scope-btn zw-seg-btn">流年盤</button>
+              </div>
+              <!-- View Switcher -->
+              <div class="inline-flex items-center p-0.5 rounded-lg" style="background: var(--bg-subtle); border: 1px solid var(--border-warm);">
+                <button type="button" data-zwview="grid" class="zw-view-btn zw-seg-btn active">宮格檢視</button>
+                <button type="button" data-zwview="list" class="zw-view-btn zw-seg-btn">列表檢視</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="flex items-center gap-1.5">
+                <label for="zwFlowYear" class="font-medium" style="color: var(--ink-secondary);">運限年份：</label>
+                <select id="zwFlowYear" class="form-control px-2 py-1 rounded-lg text-xs font-semibold"></select>
+              </div>
+              <div class="hidden sm:flex items-center gap-1.5" style="color: var(--ink-muted);">
+                <span class="inline-flex items-center gap-0.5"><span class="sihua-badge sihua-lu">祿</span></span>
+                <span class="inline-flex items-center gap-0.5"><span class="sihua-badge sihua-quan">權</span></span>
+                <span class="inline-flex items-center gap-0.5"><span class="sihua-badge sihua-ke">科</span></span>
+                <span class="inline-flex items-center gap-0.5"><span class="sihua-badge sihua-ji">忌</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Scope Banner (visible in 大限盤 / 流年盤) -->
+          <div id="zwScopeBanner" class="hidden mb-2.5 px-3 py-1.5 rounded-xl text-xs font-medium flex-wrap items-center justify-between gap-2"
+            style="background: var(--accent-gold-soft); color: var(--ink-main); border: 1px solid var(--border-gold);"></div>
+
+          <div id="zwGridWrapper" class="zw-outer-frame">
+            <div id="zwGridContainer" class="zw-grid">
+              <!-- 12 palaces + center panel rendered by JS -->
+            </div>
+          </div>
+
+          <div id="zwListContainer" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- 12 palaces detailed list rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Selected Palace Inspector -->
+        <aside class="xl:col-span-4 ornate-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div id="zwInspector">
+            <!-- Populated dynamically when a palace is clicked -->
+          </div>
+        </aside>
+      </div>
+
+      <!-- Zi Wei Annual Flow Year Detailed Analysis & Advice -->
+      <div id="zwLiunianAnalysisCard" class="ornate-card rounded-2xl p-4 sm:p-6 space-y-4">
+        <!-- Populated dynamically by renderZiWeiLiunianAnalysis() -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BAZI FOUR PILLARS ==================== -->
+    <section id="panel-bazi" class="hidden panel-animate space-y-5">
+      <!-- Four Pillars Card -->
+      <div class="ornate-card rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-5 rounded-full" style="background: linear-gradient(180deg, var(--accent-red), var(--border-gold));"></span>
+            <h2 class="font-serif-tc text-base sm:text-lg font-bold tracking-wide" style="color: var(--ink-main);">八字四柱命盤</h2>
+          </div>
+          <div id="baziMetaBadges" class="flex flex-wrap items-center gap-2 text-xs"></div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl" style="border: 1px solid var(--border-soft);">
+          <table class="w-full text-center border-collapse min-w-[480px]">
+            <thead>
+              <tr class="text-xs" style="background: var(--bg-subtle); border-bottom: 1px solid var(--border-warm); color: var(--ink-muted);">
+                <th class="py-3 px-2 font-medium w-20">項目</th>
+                <th class="py-3 px-2 font-semibold" style="color: var(--ink-main);">年柱（祖上/早年）</th>
+                <th class="py-3 px-2 font-semibold" style="color: var(--ink-main);">月柱（父母/事業）</th>
+                <th class="py-3 px-2 font-bold" style="color: var(--accent-red); background: var(--accent-red-soft);">日柱（命主/配偶）</th>
+                <th class="py-3 px-2 font-semibold" style="color: var(--ink-main);">時柱（子女/晚年）</th>
+              </tr>
+            </thead>
+            <tbody id="baziTableBody" class="text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Five Elements Chart + Strength & Useful God -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 ornate-card rounded-2xl p-4 sm:p-5">
+          <h3 class="font-serif-tc text-base font-bold mb-3 flex items-center gap-2" style="color: var(--ink-main);">
+            <i data-lucide="radar" class="w-4 h-4" style="color: var(--accent-gold);"></i>
+            五行能量分佈（含藏干權重）
+          </h3>
+          <div class="relative h-64">
+            <canvas id="wuxingChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 ornate-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="font-serif-tc text-base font-bold mb-3 flex items-center gap-2" style="color: var(--ink-main);">
+              <i data-lucide="scale" class="w-4 h-4" style="color: var(--accent-red);"></i>
+              五行比例與日主強弱喜忌
+            </h3>
+            <div id="wuxingBars" class="space-y-3"></div>
+          </div>
+          <div id="dayMasterDiagnosis" class="surface-subtle rounded-xl p-4 text-sm space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Da Yun (10-Year Luck Pillars) & Liu Nian -->
+      <div class="ornate-card rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-5 rounded-full" style="background: var(--accent-gold);"></span>
+            <h3 class="font-serif-tc text-base sm:text-lg font-bold" style="color: var(--ink-main);">大運與流年走勢</h3>
+          </div>
+          <span id="dayunStartInfo" class="text-xs font-medium px-3 py-1 rounded-full surface-subtle" style="color: var(--ink-secondary);"></span>
+        </div>
+
+        <div id="dayunGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
+
+        <div class="pt-4" style="border-top: 1px dashed var(--border-warm);">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-2.5">
+            <h4 id="liunianHeading" class="text-xs font-bold" style="color: var(--ink-main);">所選大運流年列表</h4>
+            <span class="text-[11px]" style="color: var(--ink-muted);">點選上方大運卡片切換對應十年流年</span>
+          </div>
+          <div id="liunianGrid" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2"></div>
+        </div>
+
+        <!-- Da Yun & Liu Nian Detailed Analysis -->
+        <div id="dayunLiunianAnalysis" class="pt-4 grid grid-cols-1 lg:grid-cols-2 gap-4" style="border-top: 1px dashed var(--border-warm);">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SYNTHESIS ANALYSIS ==================== -->
+    <section id="panel-analysis" class="hidden panel-animate space-y-4">
+      <div id="analysisContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Dual-System Da Yun & Liu Nian Comprehensive Timeline -->
+      <div id="analysisLuckTimeline" class="ornate-card rounded-2xl p-4 sm:p-6 space-y-5">
+        <!-- Populated dynamically by renderAnalysisLuckTimeline() -->
+      </div>
+      <div class="surface-subtle rounded-xl p-4 text-xs flex items-start gap-2.5" style="color: var(--ink-muted);">
+        <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5" style="color: var(--accent-gold);"></i>
+        <p class="leading-relaxed">
+          命理排盤結果依據傳統天文節氣（立春換年、節氣換月）與紫微斗數安星古法運算。八字重五行氣機與時運起伏，紫微重宮位星曜與人事互動；解讀內容旨在協助自我覺察與規劃參考，實際人生走向仍掌握在自身選擇與行動之中。
+        </p>
+      </div>
+    </section>
+
+    <!-- Public Free-Use & Privacy Footer -->
+    <footer class="pt-4 pb-6 text-center text-xs space-y-1.5 no-print" style="color: var(--ink-muted); border-top: 1px solid var(--border-soft);">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-medium" style="color: var(--ink-secondary);">
+        <span class="inline-flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5" style="color: var(--accent-jade);"></i>免註冊・完全免費使用</span>
+        <span class="inline-flex items-center gap-1"><i data-lucide="lock" class="w-3.5 h-3.5" style="color: var(--accent-gold);"></i>100% 瀏覽器本機運算，不上傳任何生辰個資</span>
+        <span class="inline-flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--accent-red);"></i>歡迎分享給親友免費測算</span>
+      </div>
+      <p>天機命理館｜傳統曆法天文演算法排盤・僅供文化研究與自我探索參考</p>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#211C19] text-amber-50 text-sm shadow-xl border border-amber-400/30 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">已複製到剪貼簿</span>
+  </div>
+
+<script>
+// ============================================================================
+// 1. ASTRONOMICAL CHINESE CALENDAR & 24 SOLAR TERMS ENGINE (1900-2100, UTC+8)
+// ============================================================================
+const STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const ANIMALS = ['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];
+const STEM_ELEMENTS = ['木','木','火','火','土','土','金','金','水','水'];
+const BRANCH_ELEMENTS = ['水','土','木','木','土','火','火','土','金','金','土','水'];
+const ELEMENT_CLASS = { '木':'el-wood', '火':'el-fire', '土':'el-earth', '金':'el-metal', '水':'el-water' };
+const ELEMENT_BG_CLASS = { '木':'bg-el-wood', '火':'bg-el-fire', '土':'bg-el-earth', '金':'bg-el-metal', '水':'bg-el-water' };
+
+const LUNAR_MONTH_NAMES = ['','正','二','三','四','五','六','七','八','九','十','冬','臘'];
+const LUNAR_DAY_NAMES = [
+  '','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十',
+  '十一','十二','十三','十四','十五','十六','十七','十八','十九','二十',
+  '廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'
+];
+
+const HOUR_OPTIONS = [
+  { idx: 0, label: '早子時 (00:00–00:59)', branch: 0, hour: 0, isLateZi: false },
+  { idx: 1, label: '丑時 (01:00–02:59)', branch: 1, hour: 2, isLateZi: false },
+  { idx: 2, label: '寅時 (03:00–04:59)', branch: 2, hour: 4, isLateZi: false },
+  { idx: 3, label: '卯時 (05:00–06:59)', branch: 3, hour: 6, isLateZi: false },
+  { idx: 4, label: '辰時 (07:00–08:59)', branch: 4, hour: 8, isLateZi: false },
+  { idx: 5, label: '巳時 (09:00–10:59)', branch: 5, hour: 10, isLateZi: false },
+  { idx: 6, label: '午時 (11:00–12:59)', branch: 6, hour: 12, isLateZi: false },
+  { idx: 7, label: '未時 (13:00–14:59)', branch: 7, hour: 14, isLateZi: false },
+  { idx: 8, label: '申時 (15:00–16:59)', branch: 8, hour: 16, isLateZi: false },
+  { idx: 9, label: '酉時 (17:00–18:59)', branch: 9, hour: 18, isLateZi: false },
+  { idx: 10, label: '戌時 (19:00–20:59)', branch: 10, hour: 20, isLateZi: false },
+  { idx: 11, label: '亥時 (21:00–22:59)', branch: 11, hour: 22, isLateZi: false },
+  { idx: 12, label: '晚子時 (23:00–23:59)', branch: 0, hour: 23, isLateZi: true }
+];
+
+const NAYIN_TABLE = [
+  '海中金','爐中火','大林木','路旁土','劍鋒金','山頭火','澗下水','城頭土','白蠟金','楊柳木',
+  '泉中水','屋上土','霹靂火','松柏木','長流水','沙中金','山下火','平地木','壁上土','金箔金',
+  '覆燈火','天河水','大驛土','釵釧金','桑柘木','大溪水','沙中土','天上火','石榴木','大海水'
+];
+
+const HIDDEN_STEMS = [
+  [9],          // 子: 癸
+  [5, 9, 7],    // 丑: 己癸辛
+  [0, 2, 4],    // 寅: 甲丙戊
+  [1],          // 卯: 乙
+  [4, 1, 9],    // 辰: 戊乙癸
+  [2, 6, 4],    // 巳: 丙庚戊
+  [3, 5],       // 午: 丁己
+  [5, 3, 1],    // 未: 己丁乙
+  [6, 8, 4],    // 申: 庚壬戊
+  [7],          // 酉: 辛
+  [4, 7, 3],    // 戌: 戊辛丁
+  [8, 0]        // 亥: 壬甲
+];
+
+const LIFE_STAGES = ['長生','沐浴','冠帶','臨官','帝旺','衰','病','死','墓','絕','胎','養'];
+const LIFE_STAGE_START = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
+
+function mod(n, m) { return ((n % m) + m) % m; }
+
+function toJD(y, m, d, h = 0) {
+  let Y = y, M = m;
+  if (M <= 2) { Y -= 1; M += 12; }
+  const A = Math.floor(Y / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (M + 1)) + d + h / 24 + B - 1524.5;
+}
+
+function jdToSolarDate(jdUTC) {
+  const jdCST = jdUTC + 8 / 24;
+  const Z = Math.floor(jdCST + 0.5);
+  const F = (jdCST + 0.5) - Z;
+  let A = Z;
+  if (Z >= 2299161) {
+    const alpha = Math.floor((Z - 1867216.25) / 36524.25);
+    A = Z + 1 + alpha - Math.floor(alpha / 4);
+  }
+  const B = A + 1524;
+  const C = Math.floor((B - 122.1) / 365.25);
+  const D = Math.floor(365.25 * C);
+  const E = Math.floor((B - D) / 30.6001);
+  const day = B - D - Math.floor(30.6001 * E) + F;
+  const month = E < 14 ? E - 1 : E - 13;
+  const year = month > 2 ? C - 4716 : C - 4715;
+  return { year, month, day: Math.floor(day) };
+}
+
+function sunLongitude(jdUTC) {
+  const T = (jdUTC - 2451545.0) / 36525.0;
+  const L0 = (280.46646 + 36000.76983 * T + 0.0003032 * T * T) % 360;
+  const M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) * Math.PI / 180;
+  const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+          + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+          + 0.000289 * Math.sin(3 * M);
+  const omega = (125.04 - 1934.136 * T) * Math.PI / 180;
+  return mod(L0 + C - 0.00569 - 0.00478 * Math.sin(omega), 360);
+}
+
+function findSolarTermJD(targetDeg, approxJD) {
+  let jd = approxJD;
+  for (let i = 0; i < 8; i++) {
+    let diff = targetDeg - sunLongitude(jd);
+    if (diff > 180) diff -= 360;
+    if (diff < -180) diff += 360;
+    jd += diff * 365.2422 / 360;
+  }
+  return jd;
+}
+
+function newMoonJD(k) {
+  const T = k / 1236.85;
+  const T2 = T * T, T3 = T2 * T, T4 = T3 * T;
+  const JDE = 2451550.09766 + 29.530588861 * k + 0.00015437 * T2 - 0.000000150 * T3 + 0.00000000073 * T4;
+  const E = 1 - 0.002516 * T - 0.0000074 * T2;
+  const M = (2.5534 + 29.10535670 * k - 0.0000014 * T2 - 0.00000011 * T3) * Math.PI / 180;
+  const Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T2 + 0.00001238 * T3 - 0.000000058 * T4) * Math.PI / 180;
+  const F = (160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T3 + 0.000000011 * T4) * Math.PI / 180;
+  const Om = (124.7746 - 1.56375588 * k + 0.0020672 * T2 + 0.00000215 * T3) * Math.PI / 180;
+  const corr = -0.40720 * Math.sin(Mp) + 0.17241 * E * Math.sin(M)
+    + 0.01608 * Math.sin(2 * Mp) + 0.01039 * Math.sin(2 * F)
+    + 0.00739 * E * Math.sin(Mp - M) - 0.00514 * E * Math.sin(Mp + M)
+    + 0.00208 * E * E * Math.sin(2 * M) - 0.00111 * Math.sin(Mp - 2 * F)
+    - 0.00057 * Math.sin(Mp + 2 * F) + 0.00056 * E * Math.sin(2 * Mp + M)
+    - 0.00042 * Math.sin(3 * Mp) + 0.00042 * E * Math.sin(M + 2 * F)
+    + 0.00038 * E * Math.sin(M - 2 * F) - 0.00024 * E * Math.sin(2 * Mp - M)
+    - 0.00017 * Math.sin(Om) - 0.00007 * Math.sin(Mp + 2 * M)
+    + 0.00004 * Math.sin(2 * Mp - 2 * F) + 0.00004 * Math.sin(3 * M)
+    + 0.00003 * Math.sin(Mp + M - 2 * F) + 0.00003 * Math.sin(2 * Mp + 2 * F)
+    - 0.00003 * Math.sin(Mp + M + 2 * F) + 0.00003 * Math.sin(Mp - M + 2 * F)
+    - 0.00002 * Math.sin(Mp - M - 2 * F) - 0.00002 * Math.sin(3 * Mp + M)
+    + 0.00002 * Math.sin(4 * Mp);
+  return JDE + corr;
+}
+
+function cstDayNum(jdUTC) { return Math.floor(jdUTC + 8 / 24 + 0.5); }
+
+const lunarYearCache = {};
+function getLunarMonthsAround(year) {
+  if (lunarYearCache[year]) return lunarYearCache[year];
+  const wsPrev = cstDayNum(findSolarTermJD(270, toJD(year - 1, 12, 21, 12)));
+  const wsCurr = cstDayNum(findSolarTermJD(270, toJD(year, 12, 21, 12)));
+  const wsNext = cstDayNum(findSolarTermJD(270, toJD(year + 1, 12, 21, 12)));
+
+  const kStart = Math.floor((year - 2000 - 1.15) * 12.3685);
+  const newMoons = [];
+  for (let k = kStart; k <= kStart + 32; k++) {
+    const jd = newMoonJD(k);
+    newMoons.push({ k, jd, day: cstDayNum(jd) });
+  }
+
+  function findM11(wsDay) {
+    for (let i = newMoons.length - 1; i >= 0; i--) {
+      if (newMoons[i].day <= wsDay) return i;
+    }
+    return 0;
+  }
+
+  function buildSui(idxA, idxB, startYear) {
+    const hasLeap = (idxB - idxA === 13);
+    let leapIdx = -1;
+    if (hasLeap) {
+      for (let i = idxA + 1; i < idxB; i++) {
+        const l1 = Math.floor(sunLongitude(newMoons[i].day - 0.5 - 8 / 24) / 30);
+        const l2 = Math.floor(sunLongitude(newMoons[i + 1].day - 0.5 - 8 / 24) / 30);
+        if (l1 === l2) { leapIdx = i; break; }
+      }
+    }
+    const months = [];
+    let mNum = 11, lYear = startYear;
+    for (let i = idxA; i < idxB; i++) {
+      const isLeap = (i === leapIdx);
+      if (!isLeap && i > idxA) {
+        mNum++;
+        if (mNum > 12) { mNum = 1; lYear++; }
+      }
+      months.push({
+        lunarYear: lYear,
+        lunarMonth: mNum,
+        isLeap,
+        startDay: newMoons[i].day,
+        days: newMoons[i + 1].day - newMoons[i].day
+      });
+    }
+    return months;
+  }
+
+  const m11Prev = findM11(wsPrev);
+  const m11Curr = findM11(wsCurr);
+  const m11Next = findM11(wsNext);
+  const months = [...buildSui(m11Prev, m11Curr, year - 1), ...buildSui(m11Curr, m11Next, year)];
+  lunarYearCache[year] = months;
+  return months;
+}
+
+function solarToLunar(y, m, d) {
+  const targetDay = cstDayNum(toJD(y, m, d, 4));
+  const months = getLunarMonthsAround(y);
+  for (const mo of months) {
+    if (targetDay >= mo.startDay && targetDay < mo.startDay + mo.days) {
+      return { year: mo.lunarYear, month: mo.lunarMonth, day: targetDay - mo.startDay + 1, isLeap: mo.isLeap, monthDays: mo.days };
+    }
+  }
+  return { year: y, month: m, day: d, isLeap: false, monthDays: 30 };
+}
+
+function lunarToSolar(ly, lm, ld, isLeap) {
+  const months = [...getLunarMonthsAround(ly), ...getLunarMonthsAround(ly + 1)];
+  let match = months.find(mo => mo.lunarYear === ly && mo.lunarMonth === lm && mo.isLeap === isLeap);
+  if (!match) match = months.find(mo => mo.lunarYear === ly && mo.lunarMonth === lm && !mo.isLeap);
+  if (!match) return { year: ly, month: lm, day: ld };
+  const clampedDay = Math.min(ld, match.days);
+  const cstDay = match.startDay + clampedDay - 1;
+  return jdToSolarDate(cstDay - 8 / 24);
+}
+
+const JIE_DEFS = [
+  ['小寒', 285, 1, 6],  ['立春', 315, 2, 4],  ['驚蟄', 345, 3, 6],
+  ['清明', 15,  4, 5],  ['立夏', 45,  5, 6],  ['芒種', 75,  6, 6],
+  ['小暑', 105, 7, 7],  ['立秋', 135, 8, 8],  ['白露', 165, 9, 8],
+  ['寒露', 195, 10, 8], ['立冬', 225, 11, 7], ['大雪', 255, 12, 7]
+];
+
+function getJieListForYear(y) {
+  return JIE_DEFS.map(([name, deg, am, ad], idx) => ({
+    name, deg, idx,
+    jd: findSolarTermJD(deg, toJD(y, am, ad, 4))
+  }));
+}
+
+function getZodiacSign(m, d) {
+  const signs = [
+    [1,20,'摩羯座'],[2,19,'水瓶座'],[3,21,'雙魚座'],[4,20,'牡羊座'],
+    [5,21,'金牛座'],[6,21,'雙子座'],[7,23,'巨蟹座'],[8,23,'獅子座'],
+    [9,23,'處女座'],[10,23,'天秤座'],[11,22,'天蠍座'],[12,22,'射手座'],[12,32,'摩羯座']
+  ];
+  for (const [sm, sd, name] of signs) {
+    if (m < sm || (m === sm && d < sd)) return name;
+  }
+  return '摩羯座';
+}
+
+function getNaYin(stem, branch) {
+  for (let i = 0; i < 60; i++) {
+    if (i % 10 === stem && i % 12 === branch) {
+      return NAYIN_TABLE[Math.floor(i / 2)];
+    }
+  }
+  return '海中金';
+}
+
+function getTenGod(dayStem, targetStem) {
+  const dmEl = Math.floor(dayStem / 2);
+  const tgEl = Math.floor(targetStem / 2);
+  const samePol = (dayStem % 2) === (targetStem % 2);
+  const diff = mod(tgEl - dmEl, 5);
+  if (diff === 0) return samePol ? '比肩' : '劫財';
+  if (diff === 1) return samePol ? '食神' : '傷官';
+  if (diff === 2) return samePol ? '偏財' : '正財';
+  if (diff === 3) return samePol ? '七殺' : '正官';
+  return samePol ? '偏印' : '正印';
+}
+
+function getLifeStage(dayStem, branch) {
+  const start = LIFE_STAGE_START[dayStem];
+  const isYang = (dayStem % 2 === 0);
+  const offset = isYang ? mod(branch - start, 12) : mod(start - branch, 12);
+  return LIFE_STAGES[offset];
+}
+
+function getKongWang(stem, branch) {
+  const diff = mod(branch - stem, 12);
+  return BRANCHES[mod(diff - 2, 12)] + BRANCHES[mod(diff - 1, 12)];
+}
+
+// ============================================================================
+// 2. BAZI (四柱八字) ENGINE
+// ============================================================================
+function calculateBazi(solarY, solarM, solarD, hourOption, gender) {
+  const birthJDUTC = toJD(solarY, solarM, solarD, hourOption.hour - 8);
+  const jiePrev = getJieListForYear(solarY - 1);
+  const jieCurr = getJieListForYear(solarY);
+  const jieNext = getJieListForYear(solarY + 1);
+  const allJie = [...jiePrev, ...jieCurr, ...jieNext];
+
+  let curJieIdx = 0;
+  for (let i = 0; i < allJie.length; i++) {
+    if (allJie[i].jd <= birthJDUTC) curJieIdx = i;
+    else break;
+  }
+  const prevJie = allJie[curJieIdx];
+  const nextJie = allJie[curJieIdx + 1];
+
+  const lichunJD = jieCurr[1].jd;
+  const baziYear = birthJDUTC < lichunJD ? solarY - 1 : solarY;
+  const yearStem = mod(baziYear - 4, 10);
+  const yearBranch = mod(baziYear - 4, 12);
+
+  const baziMonthIdx = mod(prevJie.idx - 1, 12);
+  const monthBranch = mod(baziMonthIdx + 2, 12);
+  const monthStem = mod(((yearStem % 5) * 2 + 2) + baziMonthIdx, 10);
+
+  let dayNum = cstDayNum(toJD(solarY, solarM, solarD, 4));
+  if (hourOption.isLateZi) dayNum += 1;
+  const ref2000 = cstDayNum(toJD(2000, 1, 1, 4));
+  const jiaziDay = mod(54 + (dayNum - ref2000), 60);
+  const dayStem = jiaziDay % 10;
+  const dayBranch = jiaziDay % 12;
+
+  const hourBranch = hourOption.branch;
+  const hourStem = mod((dayStem % 5) * 2 + hourBranch, 10);
+
+  const pillars = [
+    { key: 'year',  title: '年柱', stem: yearStem,  branch: yearBranch },
+    { key: 'month', title: '月柱', stem: monthStem, branch: monthBranch },
+    { key: 'day',   title: '日柱', stem: dayStem,   branch: dayBranch },
+    { key: 'hour',  title: '時柱', stem: hourStem,  branch: hourBranch }
+  ].map(p => ({
+    ...p,
+    stemChar: STEMS[p.stem],
+    branchChar: BRANCHES[p.branch],
+    stemEl: STEM_ELEMENTS[p.stem],
+    branchEl: BRANCH_ELEMENTS[p.branch],
+    tenGod: p.key === 'day' ? (gender === 'male' ? '元男' : '元女') : getTenGod(dayStem, p.stem),
+    hidden: HIDDEN_STEMS[p.branch].map(hs => ({
+      stem: hs,
+      char: STEMS[hs],
+      el: STEM_ELEMENTS[hs],
+      tenGod: getTenGod(dayStem, hs)
+    })),
+    nayin: getNaYin(p.stem, p.branch),
+    lifeStage: getLifeStage(dayStem, p.branch),
+    kongwang: getKongWang(p.stem, p.branch)
+  }));
+
+  const scores = { '木': 0, '火': 0, '土': 0, '金': 0, '水': 0 };
+  const hiddenWeights = [[1.0], [0.7, 0.3], [0.6, 0.25, 0.15]];
+  pillars.forEach((p, idx) => {
+    scores[p.stemEl] += 1.0;
+    const mult = idx === 1 ? 1.5 : 1.0;
+    const wArr = hiddenWeights[p.hidden.length - 1];
+    p.hidden.forEach((h, hi) => { scores[h.el] += wArr[hi] * mult; });
+  });
+
+  const totalScore = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
+  const pct = {};
+  Object.keys(scores).forEach(k => pct[k] = Math.round((scores[k] / totalScore) * 100));
+
+  const elOrder = ['木','火','土','金','水'];
+  const dmElIdx = elOrder.indexOf(STEM_ELEMENTS[dayStem]);
+  const resourceEl = elOrder[mod(dmElIdx - 1, 5)];
+  const selfEl = elOrder[dmElIdx];
+  const outputEl = elOrder[mod(dmElIdx + 1, 5)];
+  const wealthEl = elOrder[mod(dmElIdx + 2, 5)];
+  const officerEl = elOrder[mod(dmElIdx + 3, 5)];
+
+  const samePartyPct = ((scores[selfEl] + scores[resourceEl]) / totalScore) * 100;
+  let strength = '中和';
+  let favorable = [];
+  let unfavorable = [];
+  if (samePartyPct >= 54) {
+    strength = '身強';
+    favorable = [outputEl, wealthEl, officerEl];
+    unfavorable = [resourceEl, selfEl];
+  } else if (samePartyPct <= 42) {
+    strength = '身弱';
+    favorable = [resourceEl, selfEl];
+    unfavorable = [outputEl, wealthEl, officerEl];
+  } else {
+    strength = '中和偏衡';
+    favorable = samePartyPct >= 48 ? [wealthEl, officerEl] : [resourceEl, selfEl];
+    unfavorable = samePartyPct >= 48 ? [selfEl] : [officerEl];
+  }
+
+  const isYangYear = (yearStem % 2 === 0);
+  const forward = (isYangYear && gender === 'male') || (!isYangYear && gender === 'female');
+  const distDays = forward ? (nextJie.jd - birthJDUTC) : (birthJDUTC - prevJie.jd);
+  const startAge = Math.max(1, Math.round(distDays / 3));
+  const dayunList = [];
+  for (let i = 1; i <= 8; i++) {
+    const step = forward ? i : -i;
+    const ds = mod(monthStem + step, 10);
+    const db = mod(monthBranch + step, 12);
+    const ageFrom = startAge + (i - 1) * 10;
+    const yearFrom = solarY + ageFrom;
+    dayunList.push({
+      index: i - 1,
+      stem: ds, branch: db,
+      ganzhi: STEMS[ds] + BRANCHES[db],
+      stemEl: STEM_ELEMENTS[ds],
+      branchEl: BRANCH_ELEMENTS[db],
+      tenGod: getTenGod(dayStem, ds),
+      ageFrom,
+      ageTo: ageFrom + 9,
+      yearFrom,
+      yearTo: yearFrom + 9
+    });
+  }
+
+  return {
+    baziYear,
+    currentJie: prevJie.name,
+    pillars,
+    dayMaster: {
+      stem: dayStem,
+      char: STEMS[dayStem],
+      el: selfEl,
+      polarity: dayStem % 2 === 0 ? '陽' : '陰',
+      strength,
+      samePartyPct: Math.round(samePartyPct),
+      favorable,
+      unfavorable
+    },
+    scores,
+    pct,
+    dayun: { forward, startAge, list: dayunList }
+  };
+}
+
+// ============================================================================
+// 3. ZI WEI DOU SHU (紫微斗數) ENGINE
+// ============================================================================
+const ZW_PALACE_NAMES = ['命宮','兄弟','夫妻','子女','財帛','疾厄','遷移','交友','官祿','田宅','福德','父母'];
+
+const SIHUA_TABLE = [
+  ['廉貞','破軍','武曲','太陽'],
+  ['天機','天梁','紫微','太陰'],
+  ['天同','天機','文昌','廉貞'],
+  ['太陰','天同','天機','巨門'],
+  ['貪狼','太陰','右弼','天機'],
+  ['武曲','貪狼','天梁','文曲'],
+  ['太陽','武曲','太陰','天同'],
+  ['巨門','太陽','文曲','文昌'],
+  ['天梁','紫微','左輔','武曲'],
+  ['破軍','巨門','太陰','貪狼']
+];
+
+const STAR_BRIGHTNESS = {
+  '紫微': ['平','廟','廟','旺','得','旺','廟','廟','旺','平','得','旺'],
+  '天機': ['廟','陷','旺','旺','利','平','廟','陷','旺','旺','利','平'],
+  '太陽': ['陷','陷','旺','廟','旺','旺','廟','得','得','平','陷','陷'],
+  '武曲': ['旺','廟','得','利','廟','平','旺','廟','得','利','廟','平'],
+  '天同': ['旺','陷','利','平','平','廟','陷','陷','旺','平','平','廟'],
+  '廉貞': ['平','利','廟','平','利','陷','平','利','廟','平','利','陷'],
+  '天府': ['廟','廟','廟','得','廟','得','旺','廟','得','旺','廟','得'],
+  '太陰': ['廟','廟','陷','陷','陷','陷','陷','平','利','旺','旺','廟'],
+  '貪狼': ['旺','廟','平','利','廟','陷','旺','廟','平','利','廟','陷'],
+  '巨門': ['旺','旺','廟','廟','平','平','旺','陷','廟','廟','旺','旺'],
+  '天相': ['廟','廟','廟','陷','得','得','廟','得','廟','陷','得','得'],
+  '天梁': ['廟','旺','廟','廟','旺','陷','廟','旺','陷','得','旺','陷'],
+  '七殺': ['旺','廟','廟','旺','平','平','旺','廟','廟','旺','平','平'],
+  '破軍': ['廟','旺','得','陷','旺','平','廟','旺','得','陷','旺','平']
+};
+
+const AUX_BRIGHTNESS = {
+  '文昌': ['得','廟','陷','利','得','廟','陷','利','得','廟','陷','利'],
+  '文曲': ['得','廟','平','旺','得','廟','陷','旺','得','廟','陷','旺'],
+  '擎羊': ['陷','廟','陷','陷','廟','陷','平','廟','陷','陷','廟','陷'],
+  '陀羅': ['陷','廟','陷','陷','廟','陷','陷','廟','陷','陷','廟','陷'],
+  '火星': ['平','利','廟','利','陷','得','廟','利','陷','得','廟','利'],
+  '鈴星': ['陷','陷','廟','廟','得','得','廟','旺','得','得','廟','平']
+};
+
+const CHANGSHENG_12 = ['長生','沐浴','冠帶','臨官','帝旺','衰','病','死','墓','絕','胎','養'];
+const BOSHI_12 = ['博士','力士','青龍','小耗','將軍','奏書','飛廉','喜神','病符','大耗','伏兵','官府'];
+const JIANGQIAN_12 = ['將星','攀鞍','歲驛','息神','華蓋','劫煞','災煞','天煞','指背','咸池','月煞','亡神'];
+const SUIQIAN_12 = ['歲建','晦氣','喪門','貫索','官符','小耗','大耗','龍德','白虎','天德','弔客','病符'];
+
+const MING_ZHU = ['貪狼','巨門','祿存','文曲','廉貞','武曲','破軍','武曲','廉貞','文曲','祿存','巨門'];
+const SHEN_ZHU = ['火星','天相','天梁','天同','文昌','天機','火星','天相','天梁','天同','文昌','天機'];
+const BUREAU_MAP = {
+  '水': { num: 2, name: '水二局', changshengStart: 8 },
+  '木': { num: 3, name: '木三局', changshengStart: 11 },
+  '金': { num: 4, name: '金四局', changshengStart: 5 },
+  '土': { num: 5, name: '土五局', changshengStart: 8 },
+  '火': { num: 6, name: '火六局', changshengStart: 2 }
+};
+
+const KUI_MAP = [1,0,11,11,1,0,1,6,3,3];
+const YUE_MAP = [7,8,9,9,7,8,7,2,5,5];
+const LUCUN_MAP = [2,3,5,6,5,6,8,9,11,0];
+const TIANMA_MAP = [2,11,8,5,2,11,8,5,2,11,8,5];
+
+function calculateZiWei(lunar, hourOption, gender) {
+  let lYear = lunar.year, lMonth = lunar.month, lDay = lunar.day, isLeap = lunar.isLeap;
+  if (hourOption.isLateZi) {
+    lDay += 1;
+    if (lDay > lunar.monthDays) {
+      lDay = 1;
+      lMonth = lMonth === 12 ? 1 : lMonth + 1;
+      if (lMonth === 1) lYear += 1;
+    }
+  }
+  const effMonth = (isLeap && lDay > 15) ? (lMonth === 12 ? 1 : lMonth + 1) : lMonth;
+
+  const yStem = mod(lYear - 4, 10);
+  const yBranch = mod(lYear - 4, 12);
+  const hBranch = hourOption.branch;
+
+  const mingBranch = mod(2 + (effMonth - 1) - hBranch, 12);
+  const shenBranch = mod(2 + (effMonth - 1) + hBranch, 12);
+
+  const yinStem = mod((yStem % 5) * 2 + 2, 10);
+  const palaces = Array.from({ length: 12 }, (_, b) => {
+    const pStem = mod(yinStem + mod(b - 2, 12), 10);
+    const pIdx = mod(mingBranch - b, 12);
+    return {
+      branch: b,
+      branchChar: BRANCHES[b],
+      stem: pStem,
+      stemChar: STEMS[pStem],
+      name: ZW_PALACE_NAMES[pIdx],
+      isBody: b === shenBranch,
+      majorStars: [],
+      auspicious: [],
+      malefic: [],
+      minorStars: [],
+      changsheng: '',
+      boshi: '',
+      jiangqian: '',
+      suiqian: '',
+      xiaoxianAges: [],
+      daxian: '',
+      daxianFrom: 0,
+      daxianTo: 0
+    };
+  });
+
+  const mingNaYin = getNaYin(palaces[mingBranch].stem, mingBranch);
+  const bureauEl = mingNaYin.slice(-1);
+  const bureau = BUREAU_MAP[bureauEl] || BUREAU_MAP['木'];
+
+  // Zi Wei & Tian Fu
+  const B = bureau.num;
+  let X = 0;
+  while ((lDay + X) % B !== 0) X++;
+  const Q = (lDay + X) / B;
+  const ziweiPos = X % 2 === 0 ? mod(2 + Q - 1 + X, 12) : mod(2 + Q - 1 - X, 12);
+  const tianfuPos = mod(16 - ziweiPos, 12);
+
+  const majorPlacements = [
+    ['紫微', ziweiPos],
+    ['天機', mod(ziweiPos - 1, 12)],
+    ['太陽', mod(ziweiPos - 3, 12)],
+    ['武曲', mod(ziweiPos - 4, 12)],
+    ['天同', mod(ziweiPos - 5, 12)],
+    ['廉貞', mod(ziweiPos - 8, 12)],
+    ['天府', tianfuPos],
+    ['太陰', mod(tianfuPos + 1, 12)],
+    ['貪狼', mod(tianfuPos + 2, 12)],
+    ['巨門', mod(tianfuPos + 3, 12)],
+    ['天相', mod(tianfuPos + 4, 12)],
+    ['天梁', mod(tianfuPos + 5, 12)],
+    ['七殺', mod(tianfuPos + 6, 12)],
+    ['破軍', mod(tianfuPos + 10, 12)]
+  ];
+
+  const sihuaNames = SIHUA_TABLE[yStem];
+  const sihuaMap = {};
+  const sihuaLabels = ['祿','權','科','忌'];
+  sihuaNames.forEach((star, i) => { sihuaMap[star] = sihuaLabels[i]; });
+
+  majorPlacements.forEach(([star, pos]) => {
+    palaces[pos].majorStars.push({
+      name: star,
+      brightness: STAR_BRIGHTNESS[star][pos],
+      sihua: sihuaMap[star] || null
+    });
+  });
+
+  // 6 Auspicious + 祿存 + 天馬
+  const wenchangPos = mod(10 - hBranch, 12);
+  const wenquPos = mod(4 + hBranch, 12);
+  const zuofuPos = mod(4 + effMonth - 1, 12);
+  const youbiPos = mod(10 - (effMonth - 1), 12);
+  const lucunPos = LUCUN_MAP[yStem];
+
+  const auspiciousList = [
+    ['文昌', wenchangPos],
+    ['文曲', wenquPos],
+    ['左輔', zuofuPos],
+    ['右弼', youbiPos],
+    ['天魁', KUI_MAP[yStem]],
+    ['天鉞', YUE_MAP[yStem]],
+    ['祿存', lucunPos],
+    ['天馬', TIANMA_MAP[yBranch]]
+  ];
+  auspiciousList.forEach(([star, pos]) => {
+    palaces[pos].auspicious.push({
+      name: star,
+      brightness: AUX_BRIGHTNESS[star] ? AUX_BRIGHTNESS[star][pos] : '',
+      sihua: sihuaMap[star] || null
+    });
+  });
+
+  // 6 Malefic Stars
+  const huoStart = [2,3,1,9,2,3,1,9,2,3,1,9][yBranch];
+  const lingStart = [10,10,3,10,10,10,3,10,10,10,3,10][yBranch];
+  const maleficList = [
+    ['擎羊', mod(lucunPos + 1, 12)],
+    ['陀羅', mod(lucunPos - 1, 12)],
+    ['火星', mod(huoStart + hBranch, 12)],
+    ['鈴星', mod(lingStart + hBranch, 12)],
+    ['地空', mod(11 - hBranch, 12)],
+    ['地劫', mod(11 + hBranch, 12)]
+  ];
+  maleficList.forEach(([star, pos]) => {
+    palaces[pos].malefic.push({
+      name: star,
+      brightness: AUX_BRIGHTNESS[star] ? AUX_BRIGHTNESS[star][pos] : ''
+    });
+  });
+
+  // 30+ Classical Minor Stars (雜曜)
+  const guchenMap = [2,2,5,5,5,8,8,8,11,11,11,2];
+  const guasuMap  = [10,10,1,1,1,4,4,4,7,7,7,10];
+  const tianwuMap = [5,8,2,11];
+  const tianyueMap = [10,5,4,2,7,3,11,7,2,6,10,2];
+  const yinshaMap = [2,0,10,8,6,4];
+  const jieshenMap = [8,8,10,10,0,0,2,2,4,4,6,6];
+  const posuiMap = [5,1,9];
+  const tianguanMap = [7,4,5,2,3,9,11,9,10,6];
+  const tianfuStarMap = [9,8,0,11,3,2,6,5,6,5];
+  const tianchuMap = [5,6,0,5,6,8,2,6,9,10];
+  const huagaiMap = [4,1,10,7];
+  const xianchiMap = [9,6,3,0];
+  const jieluMap = [8,6,4,2,0,8,6,4,2,0]; // 甲己申酉, 乙庚午未, 丙辛辰巳, 丁壬寅卯, 戊癸子丑
+  const xunkongStart = mod(yBranch - yStem - 2, 12);
+
+  const minorPlacements = [
+    ['紅鸞', mod(3 - yBranch, 12)],
+    ['天喜', mod(9 - yBranch, 12)],
+    ['龍池', mod(4 + yBranch, 12)],
+    ['鳳閣', mod(10 - yBranch, 12)],
+    ['孤辰', guchenMap[yBranch]],
+    ['寡宿', guasuMap[yBranch]],
+    ['三台', mod(zuofuPos + lDay - 1, 12)],
+    ['八座', mod(youbiPos - (lDay - 1), 12)],
+    ['恩光', mod(wenchangPos + lDay - 2, 12)],
+    ['天貴', mod(wenquPos + lDay - 2, 12)],
+    ['天才', mod(mingBranch + yBranch, 12)],
+    ['天壽', mod(shenBranch + yBranch, 12)],
+    ['天刑', mod(9 + effMonth - 1, 12)],
+    ['天姚', mod(1 + effMonth - 1, 12)],
+    ['天哭', mod(6 - yBranch, 12)],
+    ['天虛', mod(6 + yBranch, 12)],
+    ['天巫', tianwuMap[(effMonth - 1) % 4]],
+    ['天月', tianyueMap[effMonth - 1]],
+    ['陰煞', yinshaMap[(effMonth - 1) % 6]],
+    ['解神', jieshenMap[effMonth - 1]],
+    ['年解', mod(10 - yBranch, 12)],
+    ['破碎', posuiMap[yBranch % 3]],
+    ['台輔', mod(6 + hBranch, 12)],
+    ['封誥', mod(2 + hBranch, 12)],
+    ['天官', tianguanMap[yStem]],
+    ['天福', tianfuStarMap[yStem]],
+    ['天廚', tianchuMap[yStem]],
+    ['華蓋', huagaiMap[yBranch % 4]],
+    ['咸池', xianchiMap[yBranch % 4]],
+    ['天德', mod(9 + yBranch, 12)],
+    ['月德', mod(5 + yBranch, 12)],
+    ['天傷', mod(mingBranch - 7, 12)],
+    ['天使', mod(mingBranch - 5, 12)],
+    ['旬空', xunkongStart],
+    ['截路', jieluMap[yStem]]
+  ];
+  minorPlacements.forEach(([star, pos]) => {
+    if (!palaces[pos].minorStars.includes(star)) {
+      palaces[pos].minorStars.push(star);
+    }
+  });
+
+  // 4 Sets of 12 Shen Sha (神煞十二神)
+  const isYang = (yStem % 2 === 0);
+  const clockwise = (isYang && gender === 'male') || (!isYang && gender === 'female');
+
+  // 1. 長生十二神 & 2. 博士十二神 (follow yin/yang gender direction)
+  for (let i = 0; i < 12; i++) {
+    const csPos = clockwise ? mod(bureau.changshengStart + i, 12) : mod(bureau.changshengStart - i, 12);
+    palaces[csPos].changsheng = CHANGSHENG_12[i];
+
+    const bsPos = clockwise ? mod(lucunPos + i, 12) : mod(lucunPos - i, 12);
+    palaces[bsPos].boshi = BOSHI_12[i];
+  }
+
+  // 3. 將前十二神 & 4. 歲前十二神 (always clockwise)
+  const jiangStart = [0,9,6,3][yBranch % 4]; // 申子辰->子(0), 巳酉丑->酉(9), 寅午戌->午(6), 亥卯未->卯(3)
+  for (let i = 0; i < 12; i++) {
+    palaces[mod(jiangStart + i, 12)].jiangqian = JIANGQIAN_12[i];
+    palaces[mod(yBranch + i, 12)].suiqian = SUIQIAN_12[i];
+  }
+
+  // Da Xian (大限)
+  for (let i = 0; i < 12; i++) {
+    const b = clockwise ? mod(mingBranch + i, 12) : mod(mingBranch - i, 12);
+    const start = bureau.num + i * 10;
+    palaces[b].daxianFrom = start;
+    palaces[b].daxianTo = start + 9;
+    palaces[b].daxian = `${start}–${start + 9}`;
+  }
+
+  // Xiao Xian (小限虛歲: 寅午戌起辰4, 申子辰起戌10, 巳酉丑起未7, 亥卯未起丑1; 男順女逆)
+  const xxStart = [10,7,4,1][yBranch % 4];
+  const isMale = (gender === 'male');
+  for (let i = 0; i < 12; i++) {
+    const b = isMale ? mod(xxStart + i, 12) : mod(xxStart - i, 12);
+    const ages = [];
+    for (let k = 0; k < 8; k++) ages.push(i + 1 + k * 12);
+    palaces[b].xiaoxianAges = ages;
+  }
+
+  return {
+    yStem, yBranch,
+    lYear,
+    yinYangGender: (isYang ? '陽' : '陰') + (isMale ? '男' : '女'),
+    bureau,
+    mingBranch,
+    shenBranch,
+    shenPalaceName: palaces[shenBranch].name,
+    mingZhu: MING_ZHU[mingBranch],
+    shenZhu: SHEN_ZHU[yBranch],
+    sihuaSummary: sihuaNames.map((s, i) => `${s}化${sihuaLabels[i]}`),
+    palaces
+  };
+}
+
+// ============================================================================
+// 4. INTERPRETATION KNOWLEDGE BASE
+// ============================================================================
+const STAR_DESC = {
+  '紫微': '帝座之星，氣度沉穩、具領導統御與大局觀，重視尊嚴與品質，適合掌權管理或獨立開創。',
+  '天機': '智慧善變之星，思維敏捷、擅長企劃分析與溝通協調，點子豐富，宜專注深耕避免思慮過多。',
+  '太陽': '光明博愛之星，熱情大方、樂於助人且有責任感，重視名譽與社會貢獻，越投入越顯光彩。',
+  '武曲': '財帛剛毅之星，執行力強、務實守信、重效率與實際成果，具金融財務與專業實務天賦。',
+  '天同': '福德溫和之星，性格隨和幽默、重視生活品味與人際和諧，具藝術美感，宜培養主動衝勁。',
+  '廉貞': '次桃花與公關之星，外柔內剛、才華洋溢、善於人際應對與資源整合，具強烈企圖心。',
+  '天府': '南斗財庫之星，穩健保守、善於理財守成與資源調度，包容力強，擅長建立長期根基。',
+  '太陰': '柔和富貴之星，心思細膩、溫文儒雅、重美感與內在安全感，適合規劃、不動產或文藝領域。',
+  '貪狼': '多才多藝與交際之星，好奇心旺盛、學習力極強、魅力十足，適合創意、公關與多元發展。',
+  '巨門': '口才研究之星，觀察力敏銳、邏輯清晰、擅長深度鑽研與表達，適合顧問、教學、法律或專業分析。',
+  '天相': '印星輔佐之星，處事公正、重視形象與誠信、善於協調各方，是團隊中極佳的溝通與管理核心。',
+  '天梁': '蔭星長者之星，正直熱心、具逢凶化吉之氣與服務精神，適合醫療、教育、公職或顧問指導。',
+  '七殺': '將星開創之星，果斷獨立、敢於突破現狀、抗壓性強，人生多在挑戰與變革中展現實力。',
+  '破軍': '先鋒變革之星，創意十足、不喜墨守成規、行動力強，適合創新創業、改革與開拓新局。'
+};
+
+const PALACE_GUIDE = {
+  '命宮': '先天性格核心、思維模式與人生基本格局。',
+  '兄弟': '手足緣分、平輩合作夥伴與現金流周轉狀況。',
+  '夫妻': '感情態度、理想伴侶特質與親密關係互動模式。',
+  '子女': '子女緣分、創造力展現、合夥與晚輩互動。',
+  '財帛': '理財觀念、賺錢方式與主要財源管道。',
+  '疾厄': '體質傾向、情緒壓力承受方式與身心保養重點。',
+  '遷移': '外在形象、出外發展機遇、貴人緣與社交第一印象。',
+  '交友': '朋友特質、團隊下屬互動與人脈資源品質。',
+  '官祿': '工作態度、事業發展方向、職場表現與成就模式。',
+  '田宅': '家庭氛圍、不動產運勢與資產累積的穩固度。',
+  '福德': '精神世界、內心滿足感、興趣嗜好與理財心態。',
+  '父母': '長輩上司緣分、家庭背景影響與學習考運。'
+};
+
+const DAY_MASTER_PROFILE = {
+  '甲': { title: '甲木（參天大樹）', desc: '正直向上、有責任感與開創精神，重原則與尊嚴，適合扮演引領與擔當的角色。' },
+  '乙': { title: '乙木（花草藤蔓）', desc: '柔韌靈活、適應力強、善於傾聽與協調，具細膩美感與綿長韌性。' },
+  '丙': { title: '丙火（烈日驕陽）', desc: '熱情開朗、慷慨大方、具感染力與表現欲，處事光明磊落，重視舞台與成就。' },
+  '丁': { title: '丁火（燭光星火）', desc: '內斂溫暖、洞察力敏銳、專注深思，外柔內剛，擅長在細節與專業中發光。' },
+  '戊': { title: '戊土（高山大地）', desc: '沉穩厚重、講究信用、包容力強，作風踏實可靠，是團隊中穩定的基石。' },
+  '己': { title: '己土（田園沃土）', desc: '細心務實、善於規劃與照料他人，思慮周密、具整合與培育資源的能力。' },
+  '庚': { title: '庚金（剛毅刀劍）', desc: '果斷率直、重義氣與執行力，抗壓性佳，遇挑戰越能磨礪出鋒芒。' },
+  '辛': { title: '辛金（珠玉首飾）', desc: '精緻敏銳、重視質感與完美度，自尊心強、審美出眾，擅長精雕細琢的專業。' },
+  '壬': { title: '壬水（江河大海）', desc: '聰明機智、胸懷寬廣、適應變化極快，具大局觀與跨界整合的流動能量。' },
+  '癸': { title: '癸水（雨露清泉）', desc: '溫潤靈秀、直覺敏銳、善解人意，具高度想像力與以柔克剛的智慧。' }
+};
+
+const ELEMENT_ADVICE = {
+  '木': { color: '青綠、森綠、碧色', dir: '東方', career: '文教出版、設計創意、生技醫療、永續環保、企劃管理' },
+  '火': { color: '朱紅、暖橘、酒紅、紫紅', dir: '南方', career: '科技光電、媒體行銷、餐飲美學、演藝公關、能源創新' },
+  '土': { color: '米黃、大地褐、暖杏、琥珀', dir: '中央・西南・東北', career: '不動產建築、資產管理、顧問營運、農產食品、平台整合' },
+  '金': { color: '純白、銀灰、香檳金', dir: '西方', career: '金融投資、精密工程、法律合規、軟體架構、精品珠寶' },
+  '水': { color: '深藍、墨黑、靛青、水藍', dir: '北方', career: '資訊數據、跨國貿易、物流旅遊、心理諮詢、內容傳播' }
+};
+
+// ============================================================================
+// 5. APPLICATION STATE & UI CONTROLLER
+// ============================================================================
+const state = {
+  theme: 'light',
+  name: '林清雅',
+  gender: 'female',
+  calType: 'solar',
+  year: 1995,
+  month: 8,
+  day: 18,
+  isLeap: false,
+  hourIdx: 5,
+  activeTab: 'ziwei',
+  selectedPalaceBranch: null,
+  zwFlowYear: 2026,
+  zwScope: 'natal',
+  zwViewMode: 'grid',
+  selectedDayunIdx: 0,
+  analysisDayunIdx: 0,
+  selectedLiunianYear: 2026,
+  computed: null,
+  wuxingChart: null
+};
+
+const ZW_GRID_SLOTS = [
+  { r: 0, c: 0, b: 5 },  { r: 0, c: 1, b: 6 },  { r: 0, c: 2, b: 7 },  { r: 0, c: 3, b: 8 },
+  { r: 1, c: 0, b: 4 },                                                 { r: 1, c: 3, b: 9 },
+  { r: 2, c: 0, b: 3 },                                                 { r: 2, c: 3, b: 10 },
+  { r: 3, c: 0, b: 2 },  { r: 3, c: 1, b: 1 },  { r: 3, c: 2, b: 0 },  { r: 3, c: 3, b: 11 }
+];
+
+const BRANCH_SVG_ANCHOR = {
+  5:  [0, 0],     6:  [67, 0],    7:  [133, 0],   8:  [200, 0],
+  4:  [0, 67],                                    9:  [200, 67],
+  3:  [0, 133],                                   10: [200, 133],
+  2:  [0, 200],   1:  [67, 200],  0:  [133, 200], 11: [200, 200]
+};
+
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function applyTheme(theme) {
+  state.theme = theme;
+  document.documentElement.setAttribute('data-theme', theme);
+  const iconEl = document.getElementById('themeIcon');
+  const labelEl = document.getElementById('themeLabel');
+  if (theme === 'dark') {
+    iconEl.setAttribute('data-lucide', 'sun');
+    labelEl.textContent = '宣紙模式';
+  } else {
+    iconEl.setAttribute('data-lucide', 'moon');
+    labelEl.textContent = '玄夜模式';
+  }
+  if (window.lucide) lucide.createIcons();
+  if (state.computed) {
+    renderBaziChartOnly();
+  }
+}
+
+function initDropdowns() {
+  const ySel = document.getElementById('inputYear');
+  for (let y = 2040; y >= 1920; y--) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = `${y}年`;
+    ySel.appendChild(opt);
+  }
+  const mSel = document.getElementById('inputMonth');
+  for (let m = 1; m <= 12; m++) {
+    const opt = document.createElement('option');
+    opt.value = m;
+    opt.textContent = `${m}月`;
+    mSel.appendChild(opt);
+  }
+  const hSel = document.getElementById('inputHour');
+  HOUR_OPTIONS.forEach(h => {
+    const opt = document.createElement('option');
+    opt.value = h.idx;
+    opt.textContent = h.label;
+    hSel.appendChild(opt);
+  });
+  const fySel = document.getElementById('zwFlowYear');
+  for (let y = 2020; y <= 2036; y++) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    const gz = STEMS[mod(y - 4, 10)] + BRANCHES[mod(y - 4, 12)];
+    opt.textContent = `${y} ${gz}年`;
+    fySel.appendChild(opt);
+  }
+  fySel.value = state.zwFlowYear;
+  populateDayOptions();
+}
+
+function populateDayOptions() {
+  const dSel = document.getElementById('inputDay');
+  const maxD = state.calType === 'lunar'
+    ? 30
+    : new Date(state.year, state.month, 0).getDate();
+  const prev = Math.min(state.day, maxD);
+  dSel.innerHTML = '';
+  for (let d = 1; d <= maxD; d++) {
+    const opt = document.createElement('option');
+    opt.value = d;
+    opt.textContent = state.calType === 'lunar' ? LUNAR_DAY_NAMES[d] : `${d}日`;
+    dSel.appendChild(opt);
+  }
+  state.day = prev;
+  dSel.value = prev;
+}
+
+function syncFormFromState() {
+  document.getElementById('inputName').value = state.name;
+  document.getElementById('inputYear').value = state.year;
+  document.getElementById('inputMonth').value = state.month;
+  populateDayOptions();
+  document.getElementById('inputDay').value = state.day;
+  document.getElementById('inputHour').value = state.hourIdx;
+  document.getElementById('inputLeap').checked = state.isLeap;
+
+  const isMale = state.gender === 'male';
+  const maleBtn = document.getElementById('genderMale');
+  const femaleBtn = document.getElementById('genderFemale');
+  maleBtn.style.cssText = isMale
+    ? 'background: linear-gradient(135deg, var(--accent-red), #8A241C); color: #fff; box-shadow: 0 2px 6px rgba(168,50,40,0.25);'
+    : 'background: transparent; color: var(--ink-secondary);';
+  femaleBtn.style.cssText = !isMale
+    ? 'background: linear-gradient(135deg, var(--accent-red), #8A241C); color: #fff; box-shadow: 0 2px 6px rgba(168,50,40,0.25);'
+    : 'background: transparent; color: var(--ink-secondary);';
+
+  const isSolar = state.calType === 'solar';
+  const solarBtn = document.getElementById('calSolar');
+  const lunarBtn = document.getElementById('calLunar');
+  solarBtn.style.cssText = isSolar
+    ? 'background: #2A2420; color: #FEF6E4; box-shadow: 0 2px 6px rgba(0,0,0,0.18);'
+    : 'background: transparent; color: var(--ink-secondary);';
+  lunarBtn.style.cssText = !isSolar
+    ? 'background: #2A2420; color: #FEF6E4; box-shadow: 0 2px 6px rgba(0,0,0,0.18);'
+    : 'background: transparent; color: var(--ink-secondary);';
+
+  const leapWrap = document.getElementById('leapMonthWrap');
+  leapWrap.classList.toggle('hidden', isSolar);
+  leapWrap.classList.toggle('inline-flex', !isSolar);
+}
+
+function runCalculation() {
+  const hourOpt = HOUR_OPTIONS[state.hourIdx];
+  let solar, lunar;
+  if (state.calType === 'solar') {
+    solar = { year: state.year, month: state.month, day: state.day };
+    lunar = solarToLunar(solar.year, solar.month, solar.day);
+  } else {
+    solar = lunarToSolar(state.year, state.month, state.day, state.isLeap);
+    lunar = solarToLunar(solar.year, solar.month, solar.day);
+  }
+
+  const bazi = calculateBazi(solar.year, solar.month, solar.day, hourOpt, state.gender);
+  const ziwei = calculateZiWei(lunar, hourOpt, state.gender);
+  const zodiac = getZodiacSign(solar.month, solar.day);
+  const animal = ANIMALS[mod(bazi.baziYear - 4, 12)];
+
+  state.computed = { solar, lunar, hourOpt, bazi, ziwei, zodiac, animal };
+  state.selectedPalaceBranch = ziwei.mingBranch;
+
+  const curAge = Math.max(1, 2026 - solar.year);
+  const foundDy = bazi.dayun.list.findIndex(d => curAge >= d.ageFrom && curAge <= d.ageTo);
+  state.selectedDayunIdx = foundDy >= 0 ? foundDy : 0;
+  state.analysisDayunIdx = state.selectedDayunIdx;
+  const initDy = bazi.dayun.list[state.selectedDayunIdx];
+  state.selectedLiunianYear = (2026 >= initDy.yearFrom && 2026 <= initDy.yearTo) ? 2026 : initDy.yearFrom;
+
+  renderConversionStrip();
+  renderZiWei();
+  renderBazi();
+  renderAnalysis();
+}
+
+function renderConversionStrip() {
+  const { solar, lunar, hourOpt, bazi, zodiac, animal } = state.computed;
+  const lunarStr = `${STEMS[mod(lunar.year - 4, 10)]}${BRANCHES[mod(lunar.year - 4, 12)]}年 ${lunar.isLeap ? '閏' : ''}${LUNAR_MONTH_NAMES[lunar.month]}月${LUNAR_DAY_NAMES[lunar.day]}`;
+  const chip = (label, val) => `
+    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs" style="background: var(--bg-subtle); border: 1px solid var(--border-soft);">
+      <span style="color: var(--ink-muted);">${label}</span>
+      <strong style="color: var(--ink-main);">${val}</strong>
+    </span>
+  `;
+  document.getElementById('conversionStrip').innerHTML = [
+    chip('國曆', `${solar.year}/${solar.month}/${solar.day} ${hourOpt.label.split(' ')[0]}`),
+    chip('農曆', lunarStr),
+    chip('生肖', animal),
+    chip('節氣', `${bazi.currentJie}後`),
+    chip('星座', zodiac)
+  ].join('');
+}
+
+// ============================================================================
+// 6. RENDER ZI WEI DOU SHU
+// ============================================================================
+function sihuaBadgeHtml(sihua) {
+  if (!sihua) return '';
+  const cls = sihua === '祿' ? 'sihua-lu' : sihua === '權' ? 'sihua-quan' : sihua === '科' ? 'sihua-ke' : 'sihua-ji';
+  return `<span class="sihua-badge ${cls}">${sihua}</span>`;
+}
+
+function getScopeOverlay(ziwei, flowYear) {
+  const nominalAge = Math.max(1, flowYear - ziwei.lYear + 1);
+  // Active Da Xian palace for nominalAge
+  let activeDxPalace = ziwei.palaces.find(p => nominalAge >= p.daxianFrom && nominalAge <= p.daxianTo);
+  if (!activeDxPalace) activeDxPalace = ziwei.palaces[ziwei.mingBranch];
+
+  const dxStem = activeDxPalace.stem;
+  const dxSihuaNames = SIHUA_TABLE[dxStem];
+  const dxSihuaMap = {};
+  ['祿','權','科','忌'].forEach((l, i) => { dxSihuaMap[dxSihuaNames[i]] = l; });
+
+  const dxLucun = LUCUN_MAP[dxStem];
+  const dxStarsByBranch = Array.from({ length: 12 }, () => []);
+  [
+    ['運祿', dxLucun],
+    ['運羊', mod(dxLucun + 1, 12)],
+    ['運陀', mod(dxLucun - 1, 12)],
+    ['運魁', KUI_MAP[dxStem]],
+    ['運鉞', YUE_MAP[dxStem]]
+  ].forEach(([name, pos]) => dxStarsByBranch[pos].push(name));
+
+  // Flow year (流年)
+  const fyStem = mod(flowYear - 4, 10);
+  const fyBranch = mod(flowYear - 4, 12);
+  const fySihuaNames = SIHUA_TABLE[fyStem];
+  const fySihuaMap = {};
+  ['祿','權','科','忌'].forEach((l, i) => { fySihuaMap[fySihuaNames[i]] = l; });
+
+  const fyLucun = LUCUN_MAP[fyStem];
+  const fyStarsByBranch = Array.from({ length: 12 }, () => []);
+  [
+    ['流祿', fyLucun],
+    ['流羊', mod(fyLucun + 1, 12)],
+    ['流陀', mod(fyLucun - 1, 12)],
+    ['流魁', KUI_MAP[fyStem]],
+    ['流鉞', YUE_MAP[fyStem]],
+    ['流馬', TIANMA_MAP[fyBranch]],
+    ['流鸞', mod(3 - fyBranch, 12)],
+    ['流喜', mod(9 - fyBranch, 12)]
+  ].forEach(([name, pos]) => fyStarsByBranch[pos].push(name));
+
+  // Active Xiao Xian palace for nominalAge
+  const activeXxPalace = ziwei.palaces.find(p => p.xiaoxianAges.includes(nominalAge)) || ziwei.palaces[ziwei.mingBranch];
+
+  return {
+    nominalAge,
+    activeDxBranch: activeDxPalace.branch,
+    activeDxPalace,
+    dxStemChar: STEMS[dxStem],
+    dxSihuaMap,
+    dxStarsByBranch,
+    fyBranch,
+    fyStemChar: STEMS[fyStem],
+    fyBranchChar: BRANCHES[fyBranch],
+    fySihuaMap,
+    fyStarsByBranch,
+    activeXxBranch: activeXxPalace.branch
+  };
+}
+
+function renderZiWei() {
+  const { ziwei, bazi, solar, lunar, hourOpt, zodiac, animal } = state.computed;
+  const sel = state.selectedPalaceBranch;
+  const opp = mod(sel + 6, 12);
+  const tri1 = mod(sel + 4, 12);
+  const tri2 = mod(sel + 8, 12);
+
+  const scope = state.zwScope;
+  const viewMode = state.zwViewMode;
+  const ov = getScopeOverlay(ziwei, state.zwFlowYear);
+
+  // Scope banner
+  const banner = document.getElementById('zwScopeBanner');
+  if (scope === 'natal') {
+    banner.classList.add('hidden');
+    banner.classList.remove('flex');
+  } else {
+    banner.classList.remove('hidden');
+    banner.classList.add('flex');
+    if (scope === 'daxian') {
+      banner.innerHTML = `
+        <span><strong style="color: var(--accent-red);">大限盤</strong>・${state.zwFlowYear}年（虛歲 ${ov.nominalAge} 歲）行運至<strong>${ov.activeDxPalace.name}（${ov.activeDxPalace.stemChar}${ov.activeDxPalace.branchChar}・大限 ${ov.activeDxPalace.daxian} 歲）</strong></span>
+        <span class="text-[11px]" style="color: #1D63B8;">藍色為大限運曜與限四化</span>
+      `;
+    } else {
+      banner.innerHTML = `
+        <span><strong style="color: #9C2B6F;">流年盤</strong>・${state.zwFlowYear} ${ov.fyStemChar}${ov.fyBranchChar}年（虛歲 ${ov.nominalAge} 歲）・大限 ${ov.activeDxPalace.daxian} 歲・流年命宮在<strong>${ov.fyBranchChar}宮</strong></span>
+        <span class="text-[11px]" style="color: #9C2B6F;">紫紅為流年流曜與年四化</span>
+      `;
+    }
+  }
+
+  // Toggle grid vs list containers
+  document.getElementById('zwGridWrapper').classList.toggle('hidden', viewMode !== 'grid');
+  document.getElementById('zwListContainer').classList.toggle('hidden', viewMode !== 'list');
+
+  const buildStarBadges = starName => {
+    let html = '';
+    if (scope === 'daxian' || scope === 'liunian') {
+      if (ov.dxSihuaMap[starName]) html += `<span class="sihua-limit">限${ov.dxSihuaMap[starName]}</span>`;
+    }
+    if (scope === 'liunian') {
+      if (ov.fySihuaMap[starName]) html += `<span class="sihua-year">年${ov.fySihuaMap[starName]}</span>`;
+    }
+    return html;
+  };
+
+  if (viewMode === 'grid') {
+    const gridEl = document.getElementById('zwGridContainer');
+    gridEl.innerHTML = '';
+
+    ZW_GRID_SLOTS.forEach(slot => {
+      const p = ziwei.palaces[slot.b];
+      const div = document.createElement('div');
+      let stateCls = '';
+      if (slot.b === sel) stateCls = 'is-selected';
+      else if (slot.b === opp) stateCls = 'is-opposite';
+      else if (slot.b === tri1 || slot.b === tri2) stateCls = 'is-trine';
+
+      div.className = `zw-palace ${stateCls}`;
+      div.style.gridRow = slot.r + 1;
+      div.style.gridColumn = slot.c + 1;
+      div.dataset.branch = slot.b;
+      div.title = `${p.name}（${p.stemChar}${p.branchChar}）：${PALACE_GUIDE[p.name]}`;
+
+      const isDx = (scope === 'daxian' || scope === 'liunian') && slot.b === ov.activeDxBranch;
+      const isFy = (scope === 'liunian' || scope === 'natal') && slot.b === ov.fyBranch;
+      const isXx = scope === 'liunian' && slot.b === ov.activeXxBranch;
+
+      const majorHtml = p.majorStars.length
+        ? p.majorStars.map(s => `
+            <div class="flex items-center justify-between gap-0.5 leading-tight">
+              <span class="font-bold text-[12px] sm:text-[13px] flex items-center flex-wrap" style="color: var(--star-major);">${s.name}${sihuaBadgeHtml(s.sihua)}${buildStarBadges(s.name)}</span>
+              <span class="text-[10px] font-medium shrink-0" style="color: var(--ink-muted);">${s.brightness}</span>
+            </div>`).join('')
+        : `<div class="text-[11px] italic" style="color: var(--ink-muted); opacity: 0.75;">空宮（無主星）</div>`;
+
+      const auxItems = [
+        ...p.auspicious.map(s => `<span class="text-[10px] inline-flex items-center" style="color: var(--star-ausp);">${s.name}${s.brightness ? `<sup class="text-[8px] opacity-75">${s.brightness}</sup>` : ''}${sihuaBadgeHtml(s.sihua)}${buildStarBadges(s.name)}</span>`),
+        ...p.malefic.map(s => `<span class="text-[10px]" style="color: var(--star-mal);">${s.name}${s.brightness ? `<sup class="text-[8px] opacity-75">${s.brightness}</sup>` : ''}</span>`)
+      ];
+      if (scope === 'daxian' || scope === 'liunian') {
+        ov.dxStarsByBranch[slot.b].forEach(st => {
+          auxItems.push(`<span class="text-[10px] font-semibold" style="color: #1D63B8;">${st}</span>`);
+        });
+      }
+      if (scope === 'liunian') {
+        ov.fyStarsByBranch[slot.b].forEach(st => {
+          auxItems.push(`<span class="text-[10px] font-semibold" style="color: #9C2B6F;">${st}</span>`);
+        });
+      }
+
+      const minorHtml = p.minorStars.length
+        ? `<div class="text-[9.5px] leading-snug pt-0.5" style="color: var(--ink-muted);">${p.minorStars.join(' ')}</div>`
+        : '';
+
+      const xxShort = p.xiaoxianAges.slice(0, 4).join(' ');
+
+      div.innerHTML = `
+        <!-- Header: Palace Name + GanZhi -->
+        <div class="flex items-center justify-between gap-1 pb-1 mb-1" style="border-bottom: 1px solid var(--border-soft);">
+          <div class="flex items-center gap-1 flex-wrap min-w-0">
+            <span class="px-1.5 py-0.5 rounded text-[11px] font-bold leading-none"
+              style="${p.name === '命宮' ? 'background: var(--accent-red); color: #fff;' : 'background: var(--bg-subtle); color: var(--ink-main);'}">
+              ${p.name}
+            </span>
+            ${p.isBody ? `<span class="px-1 py-0.5 text-[9px] font-bold rounded text-white leading-none" style="background: var(--accent-gold);">身</span>` : ''}
+            ${isDx ? `<span class="px-1 py-0.5 text-[9px] font-bold rounded text-white leading-none" style="background: #1D63B8;">大限・${ov.dxStemChar}</span>` : ''}
+            ${isFy ? `<span class="px-1 py-0.5 text-[9px] font-bold rounded text-white leading-none" style="background: ${scope === 'liunian' ? '#9C2B6F' : 'var(--accent-jade)'};">${scope === 'liunian' ? `流年・${ov.fyStemChar}` : '流命'}</span>` : ''}
+            ${isXx ? `<span class="px-1 py-0.5 text-[9px] font-bold rounded text-white leading-none" style="background: #236B57;">小限</span>` : ''}
+          </div>
+          <span class="text-[11px] font-serif-tc font-bold shrink-0" style="color: var(--ink-secondary);">${p.stemChar}${p.branchChar}</span>
+        </div>
+
+        <!-- Stars: Major -> Aux -> Minor -->
+        <div class="space-y-1 flex-1">
+          <div class="space-y-0.5">${majorHtml}</div>
+          ${auxItems.length ? `<div class="flex flex-wrap gap-x-1.5 gap-y-0.5 leading-tight pt-0.5">${auxItems.join('')}</div>` : ''}
+          ${minorHtml}
+        </div>
+
+        <!-- Footer: 4 Shen Sha + Xiao Xian + Da Xian -->
+        <div class="pt-1 mt-1.5 space-y-0.5" style="border-top: 1px dashed var(--border-soft);">
+          <div class="flex items-center justify-between gap-1 text-[9px] leading-tight" style="color: var(--ink-muted);">
+            <span class="truncate">${p.changsheng}・${p.boshi}・${p.jiangqian}・${p.suiqian}</span>
+          </div>
+          <div class="flex items-center justify-between gap-1 text-[9.5px] leading-tight">
+            <span style="color: var(--ink-muted);">小限 ${xxShort}</span>
+            <span class="font-semibold shrink-0" style="color: var(--accent-gold);">大限 ${p.daxian}</span>
+          </div>
+        </div>
+      `;
+
+      div.addEventListener('click', () => {
+        state.selectedPalaceBranch = slot.b;
+        renderZiWei();
+      });
+      gridEl.appendChild(div);
+    });
+
+    // Center 2x2 Panel (命盤總覽 — Two-column reference layout)
+    const center = document.createElement('div');
+    center.className = 'zw-center p-3 sm:p-4 flex flex-col justify-between';
+
+    const pSel = BRANCH_SVG_ANCHOR[sel];
+    const pOpp = BRANCH_SVG_ANCHOR[opp];
+    const pT1  = BRANCH_SVG_ANCHOR[tri1];
+    const pT2  = BRANCH_SVG_ANCHOR[tri2];
+
+    const lunarFull = `${STEMS[ziwei.yStem]}${BRANCHES[ziwei.yBranch]}年 ${lunar.isLeap ? '閏' : ''}${LUNAR_MONTH_NAMES[lunar.month]}月${LUNAR_DAY_NAMES[lunar.day]}`;
+    const [pY, pM, pD, pH] = bazi.pillars;
+
+    center.innerHTML = `
+      <svg viewBox="0 0 200 200" class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.07]">
+        <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="0.8" />
+        <polygon points="100,20 156,44 180,100 156,156 100,180 44,156 20,100 44,44" fill="none" stroke="currentColor" stroke-width="0.8" />
+      </svg>
+
+      <svg viewBox="0 0 200 200" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none opacity-55">
+        <line x1="${pSel[0]}" y1="${pSel[1]}" x2="${pOpp[0]}" y2="${pOpp[1]}" stroke="#C84336" stroke-width="1.8" stroke-dasharray="4 3" />
+        <line x1="${pSel[0]}" y1="${pSel[1]}" x2="${pT1[0]}" y2="${pT1[1]}" stroke="#2E8B6E" stroke-width="1.5" />
+        <line x1="${pSel[0]}" y1="${pSel[1]}" x2="${pT2[0]}" y2="${pT2[1]}" stroke="#2E8B6E" stroke-width="1.5" />
+        <line x1="${pT1[0]}" y1="${pT1[1]}" x2="${pT2[0]}" y2="${pT2[1]}" stroke="#C89B42" stroke-width="1.2" stroke-dasharray="2 3" />
+        <circle cx="${pSel[0]}" cy="${pSel[1]}" r="3.5" fill="#C84336" />
+        <circle cx="${pOpp[0]}" cy="${pOpp[1]}" r="2.8" fill="#C89B42" />
+        <circle cx="${pT1[0]}" cy="${pT1[1]}" r="2.8" fill="#2E8B6E" />
+        <circle cx="${pT2[0]}" cy="${pT2[1]}" r="2.8" fill="#2E8B6E" />
+      </svg>
+
+      <div class="relative z-10 text-center pb-1.5" style="border-bottom: 1px dashed var(--border-warm);">
+        <div class="text-[10px] font-bold tracking-widest uppercase" style="color: var(--accent-gold);">命盤總覽</div>
+        <h3 class="font-serif-tc text-lg sm:text-xl font-black tracking-wide truncate" style="color: var(--ink-main);">${escapeHtml(state.name || '命主')}</h3>
+      </div>
+
+      <div class="relative z-10 grid grid-cols-2 gap-2.5 text-[11px] rounded-xl p-2.5 my-2 backdrop-blur-xs"
+        style="background: var(--center-card-bg); border: 1px solid var(--border-warm);">
+        <div class="space-y-1">
+          <div><span style="color: var(--ink-muted);">性別：</span><strong style="color: var(--ink-main);">${state.gender === 'male' ? '乾造（男）' : '坤造（女）'}・${ziwei.yinYangGender}</strong></div>
+          <div><span style="color: var(--ink-muted);">陽曆：</span><strong style="color: var(--ink-main);">${solar.year}-${solar.month}-${solar.day}</strong></div>
+          <div><span style="color: var(--ink-muted);">農曆：</span><strong style="color: var(--ink-main);">${lunarFull}</strong></div>
+          <div><span style="color: var(--ink-muted);">時辰：</span><strong style="color: var(--ink-main);">${hourOpt.label}</strong></div>
+          <div><span style="color: var(--ink-muted);">生肖星座：</span><strong style="color: var(--ink-main);">屬${animal}・${zodiac}</strong></div>
+        </div>
+        <div class="space-y-1 pl-2" style="border-left: 1px solid var(--border-soft);">
+          <div><span style="color: var(--ink-muted);">五行局：</span><strong style="color: var(--accent-red);">${ziwei.bureau.name}</strong></div>
+          <div><span style="color: var(--ink-muted);">命主：</span><strong style="color: var(--ink-main);">${ziwei.mingZhu}</strong>　<span style="color: var(--ink-muted);">身主：</span><strong style="color: var(--ink-main);">${ziwei.shenZhu}</strong></div>
+          <div><span style="color: var(--ink-muted);">命宮：</span><strong style="color: var(--ink-main);">${BRANCHES[ziwei.mingBranch]}宮</strong>　<span style="color: var(--ink-muted);">身宮：</span><strong style="color: var(--accent-gold);">${BRANCHES[ziwei.shenBranch]}宮(${ziwei.shenPalaceName})</strong></div>
+          <div class="pt-1 mt-1" style="border-top: 1px dashed var(--border-soft);">
+            <div class="text-[10px] mb-0.5" style="color: var(--ink-muted);">四柱八字</div>
+            <div class="grid grid-cols-4 gap-1 text-center font-serif-tc font-bold text-xs">
+              <div><div class="text-[9px] font-sans font-normal" style="color: var(--ink-muted);">年</div>${pY.stemChar}${pY.branchChar}</div>
+              <div><div class="text-[9px] font-sans font-normal" style="color: var(--ink-muted);">月</div>${pM.stemChar}${pM.branchChar}</div>
+              <div style="color: var(--accent-red);"><div class="text-[9px] font-sans font-normal">日</div>${pD.stemChar}${pD.branchChar}</div>
+              <div><div class="text-[9px] font-sans font-normal" style="color: var(--ink-muted);">時</div>${pH.stemChar}${pH.branchChar}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 flex flex-wrap justify-center gap-1 text-[10px]">
+        ${ziwei.sihuaSummary.map((txt, idx) => {
+          const cls = ['sihua-lu','sihua-quan','sihua-ke','sihua-ji'][idx];
+          return `<span class="px-2 py-0.5 rounded-md ${cls} font-semibold shadow-xs">${txt}</span>`;
+        }).join('')}
+      </div>
+    `;
+    gridEl.appendChild(center);
+  } else {
+    // 列表檢視 (12 Palaces ordered from 命宮 -> 父母)
+    const listEl = document.getElementById('zwListContainer');
+    listEl.innerHTML = '';
+    for (let idx = 0; idx < 12; idx++) {
+      const b = mod(ziwei.mingBranch - idx, 12);
+      const p = ziwei.palaces[b];
+      const isSel = b === sel;
+
+      const sihuaItems = [];
+      p.majorStars.forEach(s => { if (s.sihua) sihuaItems.push(`${s.name}${s.sihua}`); });
+      p.auspicious.forEach(s => { if (s.sihua) sihuaItems.push(`${s.name}${s.sihua}`); });
+
+      const auxText = [
+        ...p.auspicious.map(s => `${s.name}${s.brightness ? '(' + s.brightness + ')' : ''}`),
+        ...p.malefic.map(s => `${s.name}${s.brightness ? '(' + s.brightness + ')' : ''}`)
+      ];
+
+      const card = document.createElement('div');
+      card.className = 'ornate-card rounded-xl p-3.5 cursor-pointer transition hover:scale-[1.005] space-y-2';
+      if (isSel) card.style.borderColor = 'var(--accent-red)';
+      card.innerHTML = `
+        <div class="flex items-center justify-between pb-1.5" style="border-bottom: 1px dashed var(--border-warm);">
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold" style="${p.name === '命宮' ? 'background: var(--accent-red); color: #fff;' : 'background: var(--bg-subtle); color: var(--ink-main);'}">${p.name}</span>
+            ${p.isBody ? `<span class="px-1.5 py-0.5 text-[10px] font-bold rounded text-white" style="background: var(--accent-gold);">身宮</span>` : ''}
+            <span class="text-xs font-serif-tc font-bold" style="color: var(--ink-secondary);">${p.stemChar}${p.branchChar}</span>
+          </div>
+          <span class="text-xs font-semibold" style="color: var(--accent-gold);">大限 ${p.daxian} 歲</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div>
+            <div class="text-[10px] font-semibold mb-0.5" style="color: var(--ink-muted);">主星</div>
+            <div class="font-bold" style="color: var(--star-major);">${p.majorStars.length ? p.majorStars.map(s => `${s.name} ${s.brightness}`).join('、') : '空宮（無主星）'}</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-semibold mb-0.5" style="color: var(--ink-muted);">生年四化</div>
+            <div class="font-semibold" style="color: var(--ink-main);">${sihuaItems.length ? sihuaItems.join('、') : '本宮無四化'}</div>
+          </div>
+        </div>
+        ${auxText.length ? `<div class="text-xs"><span class="text-[10px] font-semibold mr-1.5" style="color: var(--ink-muted);">輔星</span><span style="color: var(--star-ausp);">${auxText.join('、')}</span></div>` : ''}
+        <div class="text-[11px]" style="color: var(--ink-muted);"><span class="font-semibold mr-1.5">雜曜</span>${p.minorStars.join(' ')}</div>
+        <div class="flex flex-wrap items-center justify-between gap-1 pt-1.5 text-[11px]" style="border-top: 1px solid var(--border-soft); color: var(--ink-secondary);">
+          <span>長生：${p.changsheng}・博士：${p.boshi}・將前：${p.jiangqian}・歲前：${p.suiqian}</span>
+          <span style="color: var(--ink-muted);">小限 ${p.xiaoxianAges.slice(0, 4).join(' ')}</span>
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        state.selectedPalaceBranch = b;
+        renderZiWei();
+      });
+      listEl.appendChild(card);
+    }
+  }
+
+  renderZiWeiInspector(sel, opp, tri1, tri2, ov);
+  renderZiWeiLiunianAnalysis(ov);
+}
+
+function renderZiWeiInspector(sel, opp, tri1, tri2, ov) {
+  const { ziwei } = state.computed;
+  const p = ziwei.palaces[sel];
+  const pOpp = ziwei.palaces[opp];
+  const pT1 = ziwei.palaces[tri1];
+  const pT2 = ziwei.palaces[tri2];
+
+  const isEmpty = p.majorStars.length === 0;
+  const effectiveMajors = isEmpty ? pOpp.majorStars : p.majorStars;
+
+  const starCards = effectiveMajors.map(s => `
+    <div class="p-3 rounded-xl surface-subtle space-y-1">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="font-serif-tc font-bold text-sm" style="color: var(--star-major);">${s.name}</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded-md font-medium" style="background: var(--bg-card); border: 1px solid var(--border-warm); color: var(--ink-muted);">${s.brightness}</span>
+          ${sihuaBadgeHtml(s.sihua)}
+          ${ov && (state.zwScope === 'daxian' || state.zwScope === 'liunian') && ov.dxSihuaMap[s.name] ? `<span class="sihua-limit">限${ov.dxSihuaMap[s.name]}</span>` : ''}
+          ${ov && state.zwScope === 'liunian' && ov.fySihuaMap[s.name] ? `<span class="sihua-year">年${ov.fySihuaMap[s.name]}</span>` : ''}
+        </div>
+        ${isEmpty ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--accent-gold-soft); color: var(--accent-gold);">借自對宮</span>' : ''}
+      </div>
+      <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);">${STAR_DESC[s.name] || ''}</p>
+    </div>
+  `).join('');
+
+  const hasAux = p.auspicious.length > 0 || p.malefic.length > 0;
+
+  const inspectorEl = document.getElementById('zwInspector');
+  inspectorEl.innerHTML = `
+    <div class="flex items-start justify-between pb-3" style="border-bottom: 1px dashed var(--border-warm);">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg text-white text-sm font-bold shadow-xs" style="background: linear-gradient(135deg, var(--accent-red), #8A241C);">${p.name}</span>
+          <span class="font-serif-tc text-base font-bold" style="color: var(--ink-main);">${p.stemChar}${p.branchChar}宮</span>
+          ${p.isBody ? '<span class="px-2 py-0.5 text-[11px] rounded-md text-white font-semibold" style="background: var(--accent-gold);">身宮所在</span>' : ''}
+        </div>
+        <p class="text-xs mt-1.5 leading-relaxed" style="color: var(--ink-muted);">${PALACE_GUIDE[p.name]}</p>
+      </div>
+      <div class="text-right shrink-0 pl-2">
+        <div class="text-[11px]" style="color: var(--ink-muted);">大限區間</div>
+        <div class="text-sm font-bold font-serif-tc" style="color: var(--accent-gold);">${p.daxian} 歲</div>
+      </div>
+    </div>
+
+    <div class="space-y-2">
+      <h4 class="text-xs font-bold tracking-wider" style="color: var(--ink-muted);">主星解析</h4>
+      ${starCards}
+    </div>
+
+    ${hasAux ? `
+    <div class="grid grid-cols-2 gap-2 text-xs">
+      <div class="p-2.5 rounded-xl" style="background: var(--el-water-bg); border: 1px solid var(--el-water-bd);">
+        <div class="font-bold mb-1" style="color: var(--el-water);">吉星・輔星</div>
+        <div style="color: var(--ink-secondary);">${p.auspicious.length ? p.auspicious.map(s => s.name + (s.brightness ? `(${s.brightness})` : '') + (s.sihua ? `[${s.sihua}]` : '')).join('、') : '無'}</div>
+      </div>
+      <div class="p-2.5 rounded-xl" style="background: var(--accent-red-soft); border: 1px solid var(--el-fire-bd);">
+        <div class="font-bold mb-1" style="color: var(--star-mal);">煞星・四煞空劫</div>
+        <div style="color: var(--ink-secondary);">${p.malefic.length ? p.malefic.map(s => s.name + (s.brightness ? `(${s.brightness})` : '')).join('、') : '無煞星'}</div>
+      </div>
+    </div>` : ''}
+
+    <!-- Minor Stars (雜曜) -->
+    <div class="space-y-1.5">
+      <h4 class="text-xs font-bold tracking-wider" style="color: var(--ink-muted);">雜曜</h4>
+      <div class="flex flex-wrap gap-1.5">
+        ${p.minorStars.length
+          ? p.minorStars.map(st => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium surface-subtle" style="color: var(--ink-secondary);">${st}</span>`).join('')
+          : `<span class="text-xs" style="color: var(--ink-muted);">無雜曜</span>`}
+      </div>
+    </div>
+
+    <!-- 4 Shen Sha Cards (神煞十二神) -->
+    <div class="space-y-1.5">
+      <h4 class="text-xs font-bold tracking-wider" style="color: var(--ink-muted);">神煞十二神</h4>
+      <div class="grid grid-cols-4 gap-1.5 text-center">
+        <div class="p-2 rounded-xl surface-subtle">
+          <div class="text-[10px]" style="color: var(--ink-muted);">長生</div>
+          <div class="text-xs font-bold mt-0.5" style="color: var(--ink-main);">${p.changsheng}</div>
+        </div>
+        <div class="p-2 rounded-xl surface-subtle">
+          <div class="text-[10px]" style="color: var(--ink-muted);">博士</div>
+          <div class="text-xs font-bold mt-0.5" style="color: var(--ink-main);">${p.boshi}</div>
+        </div>
+        <div class="p-2 rounded-xl surface-subtle">
+          <div class="text-[10px]" style="color: var(--ink-muted);">將前</div>
+          <div class="text-xs font-bold mt-0.5" style="color: var(--ink-main);">${p.jiangqian}</div>
+        </div>
+        <div class="p-2 rounded-xl surface-subtle">
+          <div class="text-[10px]" style="color: var(--ink-muted);">歲前</div>
+          <div class="text-xs font-bold mt-0.5" style="color: var(--ink-main);">${p.suiqian}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Da Xian & Full 8 Xiao Xian Ages -->
+    <div class="p-3 rounded-xl surface-subtle space-y-1.5 text-xs">
+      <div class="flex items-center justify-between">
+        <span style="color: var(--ink-muted);">大限運期</span>
+        <strong style="color: var(--accent-gold);">${p.daxian} 歲</strong>
+      </div>
+      <div class="flex items-start justify-between gap-2 pt-1" style="border-top: 1px solid var(--border-soft);">
+        <span class="shrink-0" style="color: var(--ink-muted);">小限（虛歲）</span>
+        <span class="text-right font-medium" style="color: var(--ink-main);">${p.xiaoxianAges.join('・')}</span>
+      </div>
+    </div>
+
+    <!-- San Fang Si Zheng Jump Cards -->
+    <div class="pt-3 space-y-2" style="border-top: 1px dashed var(--border-warm);">
+      <h4 class="text-xs font-bold" style="color: var(--ink-muted);">三方四正會照（點擊切換）</h4>
+      <div class="grid grid-cols-3 gap-2 text-center text-xs">
+        <button type="button" data-jump="${opp}" class="jump-palace-btn p-2 rounded-xl transition hover:scale-[1.02]"
+          style="background: var(--palace-opp-bg); border: 1px solid var(--border-gold);">
+          <div class="text-[10px] font-medium" style="color: var(--accent-gold);">對宮沖照</div>
+          <div class="font-bold mt-0.5" style="color: var(--ink-main);">${pOpp.name}</div>
+          <div class="text-[11px] truncate" style="color: var(--ink-muted);">${pOpp.majorStars.map(s => s.name).join('・') || '空宮'}</div>
+        </button>
+        <button type="button" data-jump="${tri1}" class="jump-palace-btn p-2 rounded-xl transition hover:scale-[1.02]"
+          style="background: var(--palace-tri-bg); border: 1px solid var(--accent-jade);">
+          <div class="text-[10px] font-medium" style="color: var(--accent-jade);">三合宮一</div>
+          <div class="font-bold mt-0.5" style="color: var(--ink-main);">${pT1.name}</div>
+          <div class="text-[11px] truncate" style="color: var(--ink-muted);">${pT1.majorStars.map(s => s.name).join('・') || '空宮'}</div>
+        </button>
+        <button type="button" data-jump="${tri2}" class="jump-palace-btn p-2 rounded-xl transition hover:scale-[1.02]"
+          style="background: var(--palace-tri-bg); border: 1px solid var(--accent-jade);">
+          <div class="text-[10px] font-medium" style="color: var(--accent-jade);">三合宮二</div>
+          <div class="font-bold mt-0.5" style="color: var(--ink-main);">${pT2.name}</div>
+          <div class="text-[11px] truncate" style="color: var(--ink-muted);">${pT2.majorStars.map(s => s.name).join('・') || '空宮'}</div>
+        </button>
+      </div>
+    </div>
+  `;
+
+  inspectorEl.querySelectorAll('.jump-palace-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.selectedPalaceBranch = Number(btn.dataset.jump);
+      renderZiWei();
+    });
+  });
+}
+
+const ZW_ANNUAL_STAR_TIPS = {
+  '紫微': { ming: '今年氣場沉穩、容易成為核心或主導者，適合承擔關鍵責任與規劃大局。', career: '職場能見度高，利於爭取管理職、主導專案或建立專業權威。', wealth: '財運偏重穩健與高品質資源，適合配置核心資產、避免小利分心。', love: '伴侶相處重尊重與格局，多給彼此空間與肯定能讓關係更穩固。' },
+  '天機': { ming: '今年思維靈動、點子與變動機會多，適合學習新技能、企劃調整與彈性應變。', career: '適合推動企劃、轉型、顧問分析或跨部門協調，忌猶豫不決錯失良機。', wealth: '財源多來自腦力、企劃與靈活調度，投資宜重研究、忌頻繁短線進出。', love: '感情溝通活絡但心思較細膩敏感，坦誠交流比內心猜測更有助益。' },
+  '太陽': { ming: '今年外向熱情、能見度與曝光度上升，越主動付出與展現專業越能收穫好口碑。', career: '利於業務拓展、公開發表、跨界合作與向外發展，辛勞付出必有回報。', wealth: '屬於「動中生財、名利雙收」之象，同時留意人情應酬與大方開銷。', love: '互動坦率明朗，單身者易在公開場合結識對象，有伴者宜避免過於強勢。' },
+  '武曲': { ming: '今年作風務實果斷、執行力強，適合專注於具體業績、財務目標與實力累積。', career: '利於金融、財務、技術實作與結果導向的工作，用績效說話最有說服力。', wealth: '財星入主最利正財與實業收益，適合嚴謹理財、擴張穩定現金流。', love: '相處偏重實際照顧與責任，記得多加一點溫柔語氣與生活儀式感。' },
+  '天同': { ming: '今年心境相對舒緩、重視生活品質與人際和諧，適合休養生息並醞釀新方向。', career: '職場氛圍較友善，利於創意、服務、文教與團隊協作，宜主動設定進度表。', wealth: '財運平順安穩，屬於知足常樂之象，宜搭配自動化儲蓄避免過於隨性。', love: '感情溫馨甜蜜、互動融洽，單身者容易遇到溫和好相處的緣分。' },
+  '廉貞': { ming: '今年公關魅力與企圖心強，人際互動熱絡，適合整合資源並留意情緒與細節合規。', career: '利於公關行銷、業務談判、設計與管理協調，合約與流程細節宜再三確認。', wealth: '財源多從人脈與合作中來，切忌急躁投機或涉入灰色地帶。', love: '桃花與異性緣旺盛，單身者機會多，有伴者宜保持界線、避免意氣用事。' },
+  '天府': { ming: '今年格局穩健、包容力強，適合守成擴基、資源盤點與建立長期可靠的系統。', career: '職場表現沉穩可信，利於營運管理、行政財務與長期計畫落地。', wealth: '財庫星坐鎮，守財與資產配置能力佳，適合穩健增值與置產評估。', love: '重視穩定與安全感，適合細水長流的相處與共同規劃未來生活。' },
+  '太陰': { ming: '今年直覺敏銳、重視內在秩序與美感，適合靜心規劃、幕後佈局與資產管理。', career: '利於設計美學、金融財務、企劃研究與耐心深耕型工作，以柔克剛最見效。', wealth: '利於長期儲蓄、不動產與低波動理財，財富累積偏向靜水流深。', love: '情感細膩溫柔，適合深度談心與居家陪伴，避免把委屈悶在心裡。' },
+  '貪狼': { ming: '今年好奇心與行動力大開，社交、學習與多元嘗試機會豐富，魅力表現亮眼。', career: '利於創意行銷、公關業務、斜槓發展與人脈開拓，專注核心主線可防分散。', wealth: '偏財與副業機會活絡，同時消費慾望也高，建議先存後花鎖住收益。', love: '桃花運勢極旺、互動充滿火花，宜以真誠為本、慎選長遠對象。' },
+  '巨門': { ming: '今年觀察力與表達欲提升，適合深度研究、教學演說與釐清長期累積的問題。', career: '利於顧問、法律、教學、研發與專業溝通，對外表達宜多一份同理與圓融。', wealth: '屬於「以口生財、以專業取勝」之年，合約條款與帳目須白紙黑字寫清。', love: '溝通是今年關鍵，遇事直接溫和討論可化解誤會、增進彼此默契。' },
+  '天相': { ming: '今年處事公正得體、形象加分，容易成為各方信任的協調者與重要夥伴。', career: '利於專案管理、跨團隊合作、幕僚與品牌形象經營，善用人脈事半功倍。', wealth: '財務走勢平穩有序，適合與可靠夥伴合作或採均衡資產配置。', love: '重視體面與相互扶持，關係平順和諧，適合透過親友介紹或共同活動增溫。' },
+  '天梁': { ming: '今年具長輩貴人緣與逢凶化吉之氣，心境成熟穩重，適合服務助人與經驗傳承。', career: '利於醫療、教育、公職、顧問指導與品管稽核，憑資歷與誠信贏得倚重。', wealth: '財運偏重穩健與長遠保障，不宜貪快，守住本業與保險規劃最安穩。', love: '相處充滿關懷與保護感，宜避免過度說教，多用輕鬆方式表達關心。' },
+  '七殺': { ming: '今年魄力與變革能量強，面臨挑戰時果斷出擊反而容易開創新局、展現實力。', career: '適合開拓新市場、接手關鍵任務或大刀闊斧改革，先謀後動能大幅降風險。', wealth: '財運起伏較大但具突破潛力，宜嚴守停損紀律、避開盲目槓桿。', love: '感情節奏明快直接，單身者易一見鍾情，有伴者宜收斂急躁、多點耐心。' },
+  '破軍': { ming: '今年求新求變的動力最強，適合打破舊框架、重整生活與啟動醞釀已久的轉型。', career: '利於創新創業、產品改版、轉換跑道或流程重造，先立後破最為穩妥。', wealth: '容易有大筆汰舊換新或投資佈局的支出，務必預留緊急預備金。', love: '渴望新鮮感與突破現狀，多安排共同旅行或新體驗能為關係注入活力。' }
+};
+
+function renderZiWeiLiunianAnalysis(ov) {
+  const { ziwei } = state.computed;
+  const fy = state.zwFlowYear;
+  const fyBranch = ov.fyBranch;
+  const fyPalaceAt = offset => ziwei.palaces[mod(fyBranch - offset, 12)];
+
+  const pMing = fyPalaceAt(0); // 流年命宮
+  const pFuqi = fyPalaceAt(2); // 流年夫妻宮
+  const pCai  = fyPalaceAt(4); // 流年財帛宮
+  const pQian = fyPalaceAt(6); // 流年遷移宮
+  const pGuan = fyPalaceAt(8); // 流年官祿宮
+
+  const getEffStars = p => {
+    const isEmpty = p.majorStars.length === 0;
+    const list = isEmpty ? ziwei.palaces[mod(p.branch + 6, 12)].majorStars : p.majorStars;
+    return { isEmpty, list };
+  };
+
+  // Evaluate overall annual score from 流年三方四正 (命/遷/官/財)
+  const sfBranches = [pMing.branch, pQian.branch, pGuan.branch, pCai.branch];
+  let score = 3.0;
+  let hasAnnualLu = false, hasAnnualQuan = false, hasAnnualKe = false, hasAnnualJi = false;
+  sfBranches.forEach((b, idx) => {
+    const p = ziwei.palaces[b];
+    const weight = idx === 0 ? 1.2 : 0.8;
+    p.majorStars.forEach(s => {
+      const fySh = ov.fySihuaMap[s.name];
+      if (fySh === '祿') { score += 0.9 * weight; hasAnnualLu = true; }
+      if (fySh === '權') { score += 0.6 * weight; hasAnnualQuan = true; }
+      if (fySh === '科') { score += 0.6 * weight; hasAnnualKe = true; }
+      if (fySh === '忌') { score -= 1.0 * weight; hasAnnualJi = true; }
+    });
+    if (p.auspicious.length > p.malefic.length) score += 0.25;
+    if (p.malefic.length >= 2) score -= 0.35;
+    if (ov.fyStarsByBranch[b].includes('流祿')) score += 0.4;
+    if (ov.fyStarsByBranch[b].includes('流羊') || ov.fyStarsByBranch[b].includes('流陀')) score -= 0.3;
+  });
+
+  let rating;
+  if (score >= 4.2) {
+    rating = { label: '吉星高照・順勢有為', stars: 5, style: 'background: var(--el-wood-bg); color: var(--el-wood); border: 1px solid var(--el-wood-bd);' };
+  } else if (score >= 3.3) {
+    rating = { label: '穩中帶進・積極布局', stars: 4, style: 'background: var(--accent-jade-soft); color: var(--accent-jade); border: 1px solid var(--el-wood-bd);' };
+  } else if (score >= 2.5) {
+    rating = { label: '動靜參半・穩健耕耘', stars: 3, style: 'background: var(--accent-gold-soft); color: var(--accent-gold); border: 1px solid var(--el-earth-bd);' };
+  } else {
+    rating = { label: '磨練考驗・宜守待時', stars: 2, style: 'background: var(--accent-red-soft); color: var(--accent-red); border: 1px solid var(--el-fire-bd);' };
+  }
+
+  // Locate where each Annual Four Transformation (年祿/年權/年科/年忌) lands
+  const fyStem = mod(fy - 4, 10);
+  const fySihuaStars = SIHUA_TABLE[fyStem];
+  const sihuaMeta = [
+    { type: '祿', badge: 'sihua-lu',   title: '流年化祿（機緣與順遂）', hint: '資源、人緣與財機最容易自然湧現，適合主動把握與投入。' },
+    { type: '權', badge: 'sihua-quan', title: '流年化權（掌控與突破）', hint: '主導欲與行動張力最強，適合爭取話語權、推動重要決策。' },
+    { type: '科', badge: 'sihua-ke',   title: '流年化科（貴人與名聲）', hint: '最利於學習認證、形象加分與獲得師長貴人的實質指點。' },
+    { type: '忌', badge: 'sihua-ji',   title: '流年化忌（課題與修煉）', hint: '最易產生執著、延宕或壓力感，宜提早預留緩衝、以穩代急。' }
+  ];
+
+  const sihuaCardsHtml = fySihuaStars.map((starName, i) => {
+    const meta = sihuaMeta[i];
+    const hostPalace = ziwei.palaces.find(p =>
+      p.majorStars.some(s => s.name === starName) || p.auspicious.some(s => s.name === starName)
+    ) || pMing;
+    const flowPalaceIdx = mod(fyBranch - hostPalace.branch, 12);
+    const flowPalaceName = ZW_PALACE_NAMES[flowPalaceIdx];
+    return `
+      <button type="button" data-zwjump="${hostPalace.branch}" class="zw-ln-jump text-left p-3 rounded-xl surface-subtle transition hover:scale-[1.01] space-y-1">
+        <div class="flex items-center justify-between gap-1">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold" style="color: var(--ink-main);">
+            <span class="sihua-badge ${meta.badge}">${meta.type}</span>
+            <span>${starName}化${meta.type}</span>
+          </span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold" style="background: var(--bg-card); border: 1px solid var(--border-warm); color: var(--ink-secondary);">
+            流年${flowPalaceName}
+          </span>
+        </div>
+        <div class="text-[11px] font-medium" style="color: var(--accent-gold);">落原盤${hostPalace.name}（${hostPalace.stemChar}${hostPalace.branchChar}）</div>
+        <p class="text-[11px] leading-relaxed" style="color: var(--ink-secondary);">${meta.hint}</p>
+      </button>
+    `;
+  }).join('');
+
+  // Build 4 key annual palace advice cards
+  const buildPalaceAdvice = (label, icon, accent, palace, tipKey) => {
+    const eff = getEffStars(palace);
+    const mainNames = eff.list.map(s => `${s.name}(${s.brightness})`).join('、');
+    const starTips = eff.list.map(s => ZW_ANNUAL_STAR_TIPS[s.name] ? ZW_ANNUAL_STAR_TIPS[s.name][tipKey] : '').filter(Boolean);
+    const fyExtras = ov.fyStarsByBranch[palace.branch];
+    const extraNotes = [];
+    if (fyExtras.includes('流祿')) extraNotes.push('會入「流祿」，增添實質資源與順遂度');
+    if (fyExtras.includes('流馬')) extraNotes.push('會入「流馬」，利於出差、異地發展或主動求變');
+    if (fyExtras.includes('流鸞') || fyExtras.includes('流喜')) extraNotes.push('喜慶桃花星「流鸞／流喜」入宮，人緣與喜事升溫');
+    if (fyExtras.includes('流羊') || fyExtras.includes('流陀')) extraNotes.push('留意「流羊／流陀」帶來之急躁或拖延，宜穩步推進');
+
+    // Check annual sihua inside this palace
+    eff.list.forEach(s => {
+      if (ov.fySihuaMap[s.name]) {
+        extraNotes.push(`本宮${s.name}逢「年${ov.fySihuaMap[s.name]}」，年度焦點能量顯著放大`);
+      }
+    });
+
+    return `
+      <div class="surface-subtle rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="${accent}">
+                <i data-lucide="${icon}" class="w-3.5 h-3.5"></i>
+              </span>
+              <div>
+                <h4 class="text-sm font-bold" style="color: var(--ink-main);">${label}</h4>
+                <div class="text-[11px]" style="color: var(--ink-muted);">疊合原盤${palace.name}（${palace.stemChar}${palace.branchChar}）・${eff.isEmpty ? '借對宮：' : ''}${mainNames}</div>
+              </div>
+            </div>
+            <button type="button" data-zwjump="${palace.branch}" class="zw-ln-jump text-[11px] px-2 py-0.5 rounded-md font-medium shrink-0"
+              style="background: var(--bg-card); border: 1px solid var(--border-warm); color: var(--ink-secondary);">
+              定位
+            </button>
+          </div>
+          <p class="text-xs leading-relaxed pt-1" style="color: var(--ink-secondary);">${starTips.join(' ')}</p>
+        </div>
+        ${extraNotes.length ? `<div class="text-[11px] px-2.5 py-1.5 rounded-lg" style="background: var(--bg-card); border: 1px solid var(--border-soft); color: var(--ink-muted);">💡 ${extraNotes.join('；')}。</div>` : ''}
+      </div>
+    `;
+  };
+
+  // Quick year selector pills (2023–2031 centered around current flowYear)
+  const pillStart = Math.max(2020, Math.min(fy - 4, 2028));
+  const yearPills = [];
+  for (let y = pillStart; y <= Math.min(2036, pillStart + 8); y++) {
+    const gz = STEMS[mod(y - 4, 10)] + BRANCHES[mod(y - 4, 12)];
+    const isAct = y === fy;
+    yearPills.push(`
+      <button type="button" data-zwyear="${y}" class="zw-year-pill px-2.5 py-1 rounded-lg text-xs font-semibold transition"
+        style="${isAct ? 'background: var(--accent-red); color: #fff; box-shadow: 0 2px 6px rgba(168,50,40,0.22);' : 'background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border-warm);'}">
+        ${y} ${gz}
+      </button>
+    `);
+  }
+
+  const starsHtml = n => '★'.repeat(n) + '<span style="opacity:0.25;">' + '★'.repeat(5 - n) + '</span>';
+
+  const cardEl = document.getElementById('zwLiunianAnalysisCard');
+  cardEl.innerHTML = `
+    <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5" style="border-bottom: 1px dashed var(--border-warm);">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full" style="background: linear-gradient(180deg, #9C2B6F, var(--accent-gold));"></span>
+          <h3 class="font-serif-tc text-base sm:text-lg font-bold" style="color: var(--ink-main);">
+            紫微流年盤詳解與年度建議：${fy} ${ov.fyStemChar}${ov.fyBranchChar}年
+          </h3>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: var(--bg-subtle); color: var(--ink-secondary);">
+            虛歲 ${ov.nominalAge} 歲・${ANIMALS[fyBranch]}年・<span class="${ELEMENT_CLASS[STEM_ELEMENTS[fyStem]]} font-bold">${STEM_ELEMENTS[fyStem]}</span><span class="${ELEMENT_CLASS[BRANCH_ELEMENTS[fyBranch]]} font-bold">${BRANCH_ELEMENTS[fyBranch]}</span>
+          </span>
+        </div>
+        <p class="text-xs" style="color: var(--ink-muted);">
+          流年命宮落<strong style="color: var(--ink-main);">${pMing.stemChar}${pMing.branchChar}（疊合原盤${pMing.name}）</strong>・當前行運<strong style="color: var(--ink-main);">大限 ${ov.activeDxPalace.daxian} 歲（${ov.activeDxPalace.name}）</strong>・小限落<strong style="color: var(--ink-main);">${ziwei.palaces[ov.activeXxBranch].name}</strong>
+        </p>
+      </div>
+      <div class="text-right">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold" style="${rating.style}">${rating.label}</span>
+        <div class="text-xs mt-1 tracking-widest" style="color: var(--accent-gold);">${starsHtml(rating.stars)}</div>
+      </div>
+    </div>
+
+    <!-- Quick Year Strip -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <span class="text-xs font-medium mr-1" style="color: var(--ink-muted);">切換流年：</span>
+      ${yearPills.join('')}
+    </div>
+
+    <!-- Annual Four Transformations (流年四化落宮) -->
+    <div class="space-y-2">
+      <h4 class="text-xs font-bold tracking-wider flex items-center gap-1.5" style="color: var(--ink-muted);">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--accent-gold);"></i>
+        ${fy} ${ov.fyStemChar}${ov.fyBranchChar}年・流年四化飛星落宮指引（點擊可定位宮位）
+      </h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        ${sihuaCardsHtml}
+      </div>
+    </div>
+
+    <!-- 4 Key Annual Palaces Advice -->
+    <div class="space-y-2">
+      <h4 class="text-xs font-bold tracking-wider flex items-center gap-1.5" style="color: var(--ink-muted);">
+        <i data-lucide="compass" class="w-3.5 h-3.5" style="color: var(--accent-red);"></i>
+        年度四大面向詳解與行動建議
+      </h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${buildPalaceAdvice('流年命宮・年度總綱', 'user-round', 'background: var(--accent-red-soft); color: var(--accent-red);', pMing, 'ming')}
+        ${buildPalaceAdvice('流年官祿・事業工作', 'briefcase', 'background: var(--el-water-bg); color: var(--el-water);', pGuan, 'career')}
+        ${buildPalaceAdvice('流年財帛・理財收支', 'coins', 'background: var(--accent-gold-soft); color: var(--accent-gold);', pCai, 'wealth')}
+        ${buildPalaceAdvice('流年夫妻・感情人際', 'heart-handshake', 'background: var(--accent-jade-soft); color: var(--accent-jade);', pFuqi, 'love')}
+      </div>
+    </div>
+  `;
+
+  // Wire up quick year pills & palace jump buttons
+  cardEl.querySelectorAll('.zw-year-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.zwFlowYear = Number(btn.dataset.zwyear);
+      document.getElementById('zwFlowYear').value = state.zwFlowYear;
+      if (state.zwScope === 'natal') {
+        state.zwScope = 'liunian';
+        document.querySelectorAll('.zw-scope-btn').forEach(b => b.classList.toggle('active', b.dataset.zwscope === 'liunian'));
+      }
+      renderZiWei();
+    });
+  });
+
+  cardEl.querySelectorAll('.zw-ln-jump').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.selectedPalaceBranch = Number(btn.dataset.zwjump);
+      renderZiWei();
+      document.getElementById('zwGridWrapper').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+
+  if (window.lucide) lucide.createIcons();
+}
+
+// ============================================================================
+// 7. RENDER BAZI FOUR PILLARS
+// ============================================================================
+function renderBaziChartOnly() {
+  const { bazi } = state.computed;
+  const ctx = document.getElementById('wuxingChart').getContext('2d');
+  if (state.wuxingChart) state.wuxingChart.destroy();
+  state.wuxingChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: ['木', '火', '土', '金', '水'],
+      datasets: [{
+        label: '五行能量',
+        data: ['木','火','土','金','水'].map(k => Number(bazi.scores[k].toFixed(2))),
+        backgroundColor: cssVar('--chart-fill'),
+        borderColor: cssVar('--chart-stroke'),
+        borderWidth: 2.2,
+        pointBackgroundColor: [
+          cssVar('--el-wood'), cssVar('--el-fire'), cssVar('--el-earth'), cssVar('--el-metal'), cssVar('--el-water')
+        ],
+        pointBorderColor: cssVar('--bg-card'),
+        pointBorderWidth: 1.5,
+        pointRadius: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          beginAtZero: true,
+          ticks: { display: false },
+          grid: { color: cssVar('--chart-grid') },
+          angleLines: { color: cssVar('--chart-grid') },
+          pointLabels: { font: { size: 14, weight: '700', family: '"Noto Serif TC", serif' }, color: cssVar('--chart-label') }
+        }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+
+const TEN_GOD_LUCK_GUIDE = {
+  '比肩': {
+    theme: '自主自立・同儕合作',
+    dayun: '此步大運強調自我意識與獨立打拚，適合建立個人品牌或與志同道合者並肩合作；財務上宜公私分明，避免盲目跟風投資。',
+    liunian: '今年行事主見增強，適合獨立承擔專案或拓展平輩人脈；須留意合作分潤細節與日常開銷控管。',
+    career: '適合獨立作業、深耕專業或與平輩共創項目，展現個人執行力。',
+    wealth: '正財需靠自身努力累積，忌替人作保或衝動合夥。',
+    relation: '人際互動直率，感情上宜多傾聽對方想法，避免各執己見。',
+    health: '精力充沛但容易硬撐，注意作息規律與筋骨舒展。'
+  },
+  '劫財': {
+    theme: '突破開拓・資源重整',
+    dayun: '這十年行動力與競爭意識強烈，容易在變動中搶佔新機會；同時人情與資金流動偏大，務必做好資產配置與風險防火牆。',
+    liunian: '今年社交活躍、外部刺激多，適合開拓新市場或快速試錯；切忌高槓桿投機，守住核心現金流為上。',
+    career: '職場競爭加劇但也蘊含彎道超車契機，宜以差異化優勢突圍。',
+    wealth: '財來財去速度較快，建議採定期定額或實體資產鎖定盈餘。',
+    relation: '容易結識各路新朋友，親密關係需避免因忙碌或外務產生誤會。',
+    health: '情緒起伏與消耗較大，適度運動有助於釋放競爭壓力。'
+  },
+  '食神': {
+    theme: '才華舒展・福澤生財',
+    dayun: '此步大運思緒溫潤、創意與專業輸出流暢，容易透過作品、技術或好口碑帶來穩健收益，生活質感與心境同步提升。',
+    liunian: '今年靈感豐富、表現自然大方，適合發表成果、學習新技藝或經營長期口碑，整體節奏相對從容。',
+    career: '利於企劃、教學、設計與專業輸出，作品容易獲得正向肯定。',
+    wealth: '屬於「以才生財」的年份，穩定累積勝過短線追高。',
+    relation: '氣質柔和有親和力，感情與人際互動自然升溫。',
+    health: '食慾與享樂運佳，留意飲食節制與體重代謝管理。'
+  },
+  '傷官': {
+    theme: '創新變革・破框躍升',
+    dayun: '這十年不甘平庸、突破欲與創意爆發，極利於跨界轉型、創業或技術革新；處事宜保持圓融彈性，避免因言辭犀利引發無謂摩擦。',
+    liunian: '今年求變心強、想法前衛，適合推動改革、開發新業務或展現個人特色；溝通時記得留三分餘地。',
+    career: '適合挑戰高難度任務或轉職升級，切忌一時衝動與主管硬碰硬。',
+    wealth: '偏財與創意變現機會增多，但花費也較隨性，宜設好預算上限。',
+    relation: '個人魅力與表現力強，感情宜多給予肯定，少些挑剔。',
+    health: '思慮轉速快、易熬夜耗神，注意睡眠品質與情緒降溫。'
+  },
+  '偏財': {
+    theme: '機遇拓展・靈活創富',
+    dayun: '此步大運商業嗅覺敏銳、人脈與副業機會活絡，容易在跨界合作、投資或業務拓展中獲得豐厚回報，講究眼光與收放節奏。',
+    liunian: '今年外界機會與社交邀約頻繁，利於業務開發、獎金績效或多元收入；投資仍須量力而為、見好就收。',
+    career: '適合向外拓展客戶、談判合作或開啟斜槓事業版圖。',
+    wealth: '偏財與流動收益機會亮眼，同時要防範應酬與大額衝動消費。',
+    relation: '異性緣與社交魅力提升，單身者機會多，有伴者宜保持界線感。',
+    health: '行程緊湊應酬多，留意肝膽負荷與適時休息。'
+  },
+  '正財': {
+    theme: '務實積累・穩步致富',
+    dayun: '這十年步調踏實穩健，適合透過本業升遷、專業累積與長期理財穩步擴大資產，重視信用與家庭根基的建立。',
+    liunian: '今年付出與回報成正比，工作與收入趨於明朗穩定，適合制定年度儲蓄計畫、置產評估或優化財務結構。',
+    career: '按部就班深耕本業最見成效，容易獲得實質加薪或長期合約。',
+    wealth: '正財運勢平穩紮實，適合穩健型配置與長期複利累積。',
+    relation: '重視承諾與生活細節，利於穩定交往、論及婚嫁或經營家庭。',
+    health: '生活步調較規律，持續維持良好作息即可保持佳態。'
+  },
+  '七殺': {
+    theme: '承壓蛻變・掌權立威',
+    dayun: '此步大運挑戰與機遇並存，常肩負重任或面對高強度環境，只要頂住壓力並善用策略，極易在關鍵時刻脫穎而出、建立權威。',
+    liunian: '今年任務繁重且節奏緊迫，考驗抗壓性與決斷力；化危機為轉機的關鍵在於冷靜拆解問題、借力使力。',
+    career: '易接手高難度指標專案或管理職責，表現出色可快速躍升。',
+    wealth: '宜以專業與權責換取報酬，避開高風險或來路不明的投資。',
+    relation: '外在壓力容易帶入親密關係，宜坦誠溝通需求、避免冷戰。',
+    health: '神經緊繃與過勞風險較高，務必安排固定放鬆與體檢。'
+  },
+  '正官': {
+    theme: '名望提升・規範升遷',
+    dayun: '這十年重視秩序、名譽與制度發展，極利於職場晉升、考證、公職或建立長期社會聲望，循序漸進必能收穫認可。',
+    liunian: '今年貴人與上級能見度提高，適合爭取升遷、進修認證或建立團隊標準；保持誠信與穩健作風最為加分。',
+    career: '職場評價走揚，適合承擔管理協調角色或參加重要評選考核。',
+    wealth: '財源隨職位與名聲穩步增長，守法合規可保長遠安穩。',
+    relation: '關係趨向成熟理性，重視彼此的責任感與未來共識。',
+    health: '自我要求高易感肩頸緊繃，適度減壓可維持身心平衡。'
+  },
+  '偏印': {
+    theme: '深度洞察・獨闢蹊徑',
+    dayun: '此步大運思考深刻、直覺與研究力大幅提升，適合鑽研冷門專業、顧問策略、科技或身心靈領域，在獨處沉澱中累積實力。',
+    liunian: '今年偏好獨立思考與深度學習，對新事物敏感度高；適合精進專業或重新校準方向，避免過度鑽牛角尖。',
+    career: '利於研發、分析、顧問、設計等需要獨特視角的專業工作。',
+    wealth: '不宜盲目追逐熱門標的，透過專業知識與長期研究更能獲利。',
+    relation: '需要較多個人空間，與親友伴侶宜主動分享內心想法以增進理解。',
+    health: '思慮較重時易影響睡眠與腸胃，多接觸陽光與戶外活動大有助益。'
+  },
+  '正印': {
+    theme: '貴人護持・厚積薄發',
+    dayun: '這十年長輩貴人緣佳、學習吸收力強，適合深造進修、累積資歷、建立口碑或購置安居之所，整體環境支持度高。',
+    liunian: '今年易得師長、上司或資深前輩提攜，適合考取證照、進修充電與整合資源，以穩健姿態為下一階段蓄力。',
+    career: '職場氛圍友善、資源支援到位，適合學習轉型或擴大影響力。',
+    wealth: '財務偏向安穩保守，適合置產規劃、教育投資或穩健理財。',
+    relation: '人際溫馨和諧，家庭與長輩支持感強，感情互動溫暖安心。',
+    health: '身心修復力佳，適合調養體質，留意避免久坐缺乏運動。'
+  }
+};
+
+const BRANCH_CLASH_MAP = { 0:6, 6:0, 1:7, 7:1, 2:8, 8:2, 3:9, 9:3, 4:10, 10:4, 5:11, 11:5 };
+const BRANCH_HARMONY_MAP = { 0:1, 1:0, 2:11, 11:2, 3:10, 10:3, 4:9, 9:4, 5:8, 8:5, 6:7, 7:6 };
+
+function evaluateLuckRating(stemEl, branchEl, dayMaster) {
+  let score = 3; // baseline 3 / 5
+  const isFav = el => dayMaster.favorable.includes(el);
+  const isUnfav = el => dayMaster.unfavorable.includes(el);
+  if (isFav(stemEl)) score += 0.8;
+  else if (isUnfav(stemEl)) score -= 0.7;
+  if (isFav(branchEl)) score += 1.2; // branch carries heavier weight
+  else if (isUnfav(branchEl)) score -= 1.0;
+
+  if (score >= 4.3) return { label: '上吉・喜用到位', stars: 5, style: 'background: var(--el-wood-bg); color: var(--el-wood); border: 1px solid var(--el-wood-bd);', note: '干支五行高度契合喜用神，順勢推進容易事半功倍。' };
+  if (score >= 3.5) return { label: '中吉・穩健上揚', stars: 4, style: 'background: var(--accent-jade-soft); color: var(--accent-jade); border: 1px solid var(--el-wood-bd);', note: '五行氣機偏向有利，把握重點目標可穩步收穫成果。' };
+  if (score >= 2.6) return { label: '平穩・蓄力耕耘', stars: 3, style: 'background: var(--accent-gold-soft); color: var(--accent-gold); border: 1px solid var(--el-earth-bd);', note: '吉凶參半、機會與磨練並存，宜穩紮穩打、以質取勝。' };
+  return { label: '考驗・宜守待時', stars: 2, style: 'background: var(--accent-red-soft); color: var(--accent-red); border: 1px solid var(--el-fire-bd);', note: '五行偏向忌神壓力區，凡事留足安全邊際、重質不重量，正是練就內功的好時機。' };
+}
+
+function analyzeBranchRelations(targetBranch, pillars, extraBranch, extraLabel) {
+  const notes = [];
+  const pillarMeaning = {
+    year: '年支（大環境/長輩）',
+    month: '月支（事業/職場）',
+    day: '日支（自身/感情家庭）',
+    hour: '時支（晚輩/計畫收尾）'
+  };
+  pillars.forEach(p => {
+    if (BRANCH_CLASH_MAP[targetBranch] === p.branch) {
+      notes.push({ type: 'clash', text: `與原局${pillarMeaning[p.key]}「${p.branchChar}」六沖：對應領域易有變動調整，宜主動求新、保持彈性。` });
+    } else if (BRANCH_HARMONY_MAP[targetBranch] === p.branch) {
+      notes.push({ type: 'harmony', text: `與原局${pillarMeaning[p.key]}「${p.branchChar}」六合：對應領域易得助力、合作順暢或情感凝聚。` });
+    }
+  });
+  if (extraBranch !== undefined && extraBranch !== null) {
+    if (BRANCH_CLASH_MAP[targetBranch] === extraBranch) {
+      notes.push({ type: 'clash', text: `與${extraLabel}「${BRANCHES[extraBranch]}」相沖：階段轉折感較強，重大決策宜分批推進。` });
+    } else if (BRANCH_HARMONY_MAP[targetBranch] === extraBranch) {
+      notes.push({ type: 'harmony', text: `與${extraLabel}「${BRANCHES[extraBranch]}」相合：大運與流年氣機呼應，利於整合資源落實計畫。` });
+    }
+  }
+  return notes;
+}
+
+function renderDayunLiunianAnalysis() {
+  const { bazi } = state.computed;
+  const dm = bazi.dayMaster;
+  const dy = bazi.dayun.list[state.selectedDayunIdx];
+  const lnYear = state.selectedLiunianYear;
+  const lnStem = mod(lnYear - 4, 10);
+  const lnBranch = mod(lnYear - 4, 12);
+  const lnStemEl = STEM_ELEMENTS[lnStem];
+  const lnBranchEl = BRANCH_ELEMENTS[lnBranch];
+  const lnTenGod = getTenGod(dm.stem, lnStem);
+  const lnBranchMainTenGod = getTenGod(dm.stem, HIDDEN_STEMS[lnBranch][0]);
+  const lnAge = dy.ageFrom + (lnYear - dy.yearFrom);
+  const lnNaYin = getNaYin(lnStem, lnBranch);
+  const lnLifeStage = getLifeStage(dm.stem, lnBranch);
+
+  const dyBranchMainTenGod = getTenGod(dm.stem, HIDDEN_STEMS[dy.branch][0]);
+  const dyNaYin = getNaYin(dy.stem, dy.branch);
+  const dyLifeStage = getLifeStage(dm.stem, dy.branch);
+
+  const dyRating = evaluateLuckRating(dy.stemEl, dy.branchEl, dm);
+  const lnRating = evaluateLuckRating(lnStemEl, lnBranchEl, dm);
+
+  const dyGuide = TEN_GOD_LUCK_GUIDE[dy.tenGod];
+  const lnGuide = TEN_GOD_LUCK_GUIDE[lnTenGod];
+
+  const dyRels = analyzeBranchRelations(dy.branch, bazi.pillars);
+  const lnRels = analyzeBranchRelations(lnBranch, bazi.pillars, dy.branch, `大運${dy.ganzhi}`);
+
+  // Special annual tags: 歲運併臨 / 本命年 / 沖太歲
+  const specialTags = [];
+  if (lnStem === dy.stem && lnBranch === dy.branch) {
+    specialTags.push({ label: '歲運併臨', style: 'background: var(--accent-red-soft); color: var(--accent-red); border: 1px solid var(--el-fire-bd);', desc: '流年與大運干支完全相同，能量加倍放大，是人生重要分水嶺年份，宜審慎把握大事。' });
+  }
+  const natalYearBranch = bazi.pillars[0].branch;
+  if (lnBranch === natalYearBranch) {
+    specialTags.push({ label: '值太歲（本命年）', style: 'background: var(--accent-gold-soft); color: var(--accent-gold); border: 1px solid var(--el-earth-bd);', desc: '流年地支與生肖相同，主思維更新與重整步伐，宜穩中求進、多行善積福。' });
+  } else if (BRANCH_CLASH_MAP[lnBranch] === natalYearBranch) {
+    specialTags.push({ label: '沖太歲', style: 'background: var(--accent-red-soft); color: var(--accent-red); border: 1px solid var(--el-fire-bd);', desc: '流年地支與生肖相沖，外在環境與生活節奏易有變動，適合主動規劃出行、搬遷或轉型。' });
+  }
+
+  const renderRelList = rels => {
+    if (!rels.length) {
+      return `<p class="text-xs" style="color: var(--ink-muted);">地支與原局四柱無明顯沖合，整體氣機流轉平順，按計畫穩步推進即可。</p>`;
+    }
+    return `<ul class="space-y-1.5 text-xs">${rels.map(r => `
+      <li class="flex items-start gap-1.5" style="color: var(--ink-secondary);">
+        <span class="mt-1 w-1.5 h-1.5 rounded-full shrink-0" style="background: ${r.type === 'clash' ? 'var(--accent-red)' : 'var(--accent-jade)'};"></span>
+        <span>${r.text}</span>
+      </li>`).join('')}</ul>`;
+  };
+
+  const starsHtml = n => '★'.repeat(n) + '<span style="opacity:0.28;">' + '★'.repeat(5 - n) + '</span>';
+
+  document.getElementById('dayunLiunianAnalysis').innerHTML = `
+    <!-- Selected Da Yun Deep Analysis -->
+    <div class="surface-subtle rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-3" style="border-bottom: 1px dashed var(--border-warm);">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold text-white" style="background: var(--accent-gold);">大運詳解</span>
+            <h4 class="font-serif-tc text-lg font-black" style="color: var(--ink-main);">
+              <span class="${ELEMENT_CLASS[dy.stemEl]}">${STEMS[dy.stem]}</span><span class="${ELEMENT_CLASS[dy.branchEl]}">${BRANCHES[dy.branch]}</span>大運
+            </h4>
+            <span class="text-xs font-medium" style="color: var(--ink-muted);">${dy.ageFrom}–${dy.ageTo}歲（${dy.yearFrom}–${dy.yearTo}）</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px]" style="color: var(--ink-muted);">
+            <span>天干十神：<strong style="color: var(--ink-main);">${dy.tenGod}</strong></span>
+            <span>・</span>
+            <span>地支本氣：<strong style="color: var(--ink-main);">${dyBranchMainTenGod}</strong></span>
+            <span>・</span>
+            <span>納音：${dyNaYin}</span>
+            <span>・</span>
+            <span>長生：${dyLifeStage}</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="${dyRating.style}">${dyRating.label}</span>
+          <div class="text-xs mt-1 tracking-widest" style="color: var(--accent-gold);">${starsHtml(dyRating.stars)}</div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold" style="color: var(--accent-red);">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+          <span>十年主題：${dyGuide.theme}</span>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">${dyGuide.dayun}</p>
+        <p class="text-xs leading-relaxed px-3 py-2 rounded-xl" style="background: var(--bg-card); border: 1px solid var(--border-soft); color: var(--ink-secondary);">
+          <strong style="color: var(--ink-main);">喜忌五行判定：</strong>${dyRating.note}
+        </p>
+      </div>
+
+      <div class="space-y-1.5 pt-1">
+        <div class="text-xs font-bold" style="color: var(--ink-main);">與原局四柱互動</div>
+        ${renderRelList(dyRels)}
+      </div>
+    </div>
+
+    <!-- Selected Liu Nian Deep Analysis -->
+    <div class="surface-subtle rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <div class="flex flex-wrap items-start justify-between gap-2 pb-3" style="border-bottom: 1px dashed var(--border-warm);">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold text-white" style="background: var(--accent-red);">流年詳解</span>
+            <h4 class="font-serif-tc text-lg font-black" style="color: var(--ink-main);">
+              ${lnYear} <span class="${ELEMENT_CLASS[lnStemEl]}">${STEMS[lnStem]}</span><span class="${ELEMENT_CLASS[lnBranchEl]}">${BRANCHES[lnBranch]}</span>年
+            </h4>
+            <span class="text-xs font-medium" style="color: var(--ink-muted);">${lnAge}歲・${ANIMALS[lnBranch]}年・<span class="${ELEMENT_CLASS[lnStemEl]} font-bold">${lnStemEl}</span><span class="${ELEMENT_CLASS[lnBranchEl]} font-bold">${lnBranchEl}</span></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px]" style="color: var(--ink-muted);">
+            <span>流年十神：<strong style="color: var(--ink-main);">${lnTenGod}</strong></span>
+            <span>・</span>
+            <span>地支本氣：<strong style="color: var(--ink-main);">${lnBranchMainTenGod}</strong></span>
+            <span>・</span>
+            <span>納音：${lnNaYin}</span>
+            <span>・</span>
+            <span>長生：${lnLifeStage}</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="${lnRating.style}">${lnRating.label}</span>
+          <div class="text-xs mt-1 tracking-widest" style="color: var(--accent-gold);">${starsHtml(lnRating.stars)}</div>
+        </div>
+      </div>
+
+      ${specialTags.length ? `
+        <div class="space-y-1.5">
+          ${specialTags.map(t => `
+            <div class="text-xs px-3 py-2 rounded-xl" style="${t.style}">
+              <strong>【${t.label}】</strong>${t.desc}
+            </div>`).join('')}
+        </div>` : ''}
+
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold" style="color: var(--accent-red);">
+          <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+          <span>年度焦點：${lnGuide.theme}</span>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">${lnGuide.liunian} ${lnRating.note}</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+        <div class="p-2.5 rounded-xl" style="background: var(--bg-card); border: 1px solid var(--border-soft);">
+          <div class="font-bold mb-0.5" style="color: var(--el-water);">事業工作</div>
+          <div style="color: var(--ink-secondary);">${lnGuide.career}</div>
+        </div>
+        <div class="p-2.5 rounded-xl" style="background: var(--bg-card); border: 1px solid var(--border-soft);">
+          <div class="font-bold mb-0.5" style="color: var(--accent-gold);">財運收支</div>
+          <div style="color: var(--ink-secondary);">${lnGuide.wealth}</div>
+        </div>
+        <div class="p-2.5 rounded-xl" style="background: var(--bg-card); border: 1px solid var(--border-soft);">
+          <div class="font-bold mb-0.5" style="color: var(--accent-red);">感情人際</div>
+          <div style="color: var(--ink-secondary);">${lnGuide.relation}</div>
+        </div>
+        <div class="p-2.5 rounded-xl" style="background: var(--bg-card); border: 1px solid var(--border-soft);">
+          <div class="font-bold mb-0.5" style="color: var(--accent-jade);">身心節奏</div>
+          <div style="color: var(--ink-secondary);">${lnGuide.health}</div>
+        </div>
+      </div>
+
+      <div class="space-y-1.5 pt-1">
+        <div class="text-xs font-bold" style="color: var(--ink-main);">歲運與原局沖合提醒</div>
+        ${renderRelList(lnRels)}
+      </div>
+    </div>
+  `;
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderBazi() {
+  const { bazi } = state.computed;
+  const dm = bazi.dayMaster;
+
+  document.getElementById('baziMetaBadges').innerHTML = `
+    <span class="px-3 py-1 rounded-full border ${ELEMENT_BG_CLASS[dm.el]} font-bold">日主：${dm.char}${dm.el}（${dm.polarity}${dm.el}）</span>
+    <span class="px-3 py-1 rounded-full surface-subtle font-medium" style="color: var(--ink-secondary);">強弱：${dm.strength}</span>
+    <span class="px-3 py-1 rounded-full font-semibold" style="background: var(--accent-red-soft); color: var(--accent-red); border: 1px solid var(--el-fire-bd);">喜用：${dm.favorable.join('、')}</span>
+  `;
+
+  const cols = bazi.pillars;
+  const td = (html, isDay) => `<td class="py-3 px-2" style="${isDay ? 'background: var(--accent-red-soft);' : ''}">${html}</td>`;
+
+  const rows = [
+    {
+      label: '十神',
+      cells: cols.map(p => `<span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold" style="${p.key === 'day' ? 'background: var(--accent-red); color: #fff;' : 'background: var(--bg-subtle); color: var(--ink-secondary);'}">${p.tenGod}</span>`)
+    },
+    {
+      label: '天干',
+      cells: cols.map(p => `
+        <div class="flex flex-col items-center">
+          <div class="pillar-glyph font-serif-tc text-3xl sm:text-4xl font-black ${ELEMENT_BG_CLASS[p.stemEl]}">${p.stemChar}</div>
+          <span class="text-[11px] font-medium mt-1" style="color: var(--ink-muted);">${p.stemEl}</span>
+        </div>`)
+    },
+    {
+      label: '地支',
+      cells: cols.map(p => `
+        <div class="flex flex-col items-center">
+          <div class="pillar-glyph font-serif-tc text-3xl sm:text-4xl font-black ${ELEMENT_BG_CLASS[p.branchEl]}">${p.branchChar}</div>
+          <span class="text-[11px] font-medium mt-1" style="color: var(--ink-muted);">${p.branchEl}</span>
+        </div>`)
+    },
+    {
+      label: '藏干',
+      cells: cols.map(p => `<div class="space-y-1">${p.hidden.map(h => `
+        <div class="text-xs flex items-center justify-center gap-1.5">
+          <span class="font-bold ${ELEMENT_CLASS[h.el]}">${h.char}</span>
+          <span class="text-[11px]" style="color: var(--ink-muted);">${h.tenGod}</span>
+        </div>`).join('')}</div>`)
+    },
+    {
+      label: '納音',
+      cells: cols.map(p => `<span class="text-xs font-semibold" style="color: var(--ink-secondary);">${p.nayin}</span>`)
+    },
+    {
+      label: '十二長生',
+      cells: cols.map(p => `<span class="text-xs" style="color: var(--ink-muted);">${p.lifeStage}</span>`)
+    },
+    {
+      label: '空亡',
+      cells: cols.map(p => `<span class="text-xs" style="color: var(--ink-muted);">${p.kongwang}</span>`)
+    }
+  ];
+
+  document.getElementById('baziTableBody').innerHTML = rows.map(r => `
+    <tr style="border-top: 1px solid var(--border-soft);">
+      <th class="py-3 px-2 text-xs font-bold" style="color: var(--ink-muted); background: var(--bg-subtle);">${r.label}</th>
+      ${r.cells.map((c, idx) => td(c, idx === 2)).join('')}
+    </tr>
+  `).join('');
+
+  const elMeta = [
+    { key: '木', color: 'var(--el-wood)',  label: '木（仁・生發）' },
+    { key: '火', color: 'var(--el-fire)',  label: '火（禮・熱情）' },
+    { key: '土', color: 'var(--el-earth)', label: '土（信・穩重）' },
+    { key: '金', color: 'var(--el-metal)', label: '金（義・果斷）' },
+    { key: '水', color: 'var(--el-water)', label: '水（智・靈活）' }
+  ];
+  document.getElementById('wuxingBars').innerHTML = elMeta.map(e => {
+    const val = bazi.pct[e.key];
+    return `
+      <div class="space-y-1">
+        <div class="flex justify-between text-xs">
+          <span class="font-bold ${ELEMENT_CLASS[e.key]}">${e.label}</span>
+          <span class="font-semibold" style="color: var(--ink-secondary);">${bazi.scores[e.key].toFixed(1)} 分（${val}%）</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);">
+          <div class="h-full rounded-full transition-all duration-500" style="width: ${Math.max(4, val)}%; background: ${e.color};"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const favPrimary = dm.favorable[0];
+  const adv = ELEMENT_ADVICE[favPrimary];
+  document.getElementById('dayMasterDiagnosis').innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="font-bold" style="color: var(--ink-main);">日主評估：${dm.char}${dm.el}・${dm.strength}（同黨佔 ${dm.samePartyPct}%）</span>
+      <span class="text-xs px-2.5 py-0.5 rounded-full" style="background: var(--bg-card); border: 1px solid var(--border-warm); color: var(--ink-muted);">忌神參考：${dm.unfavorable.join('、')}</span>
+    </div>
+    <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);">
+      建議多補強<strong style="color: var(--ink-main);">「${dm.favorable.join('、')}」</strong>五行能量。首選開運色系為<strong style="color: var(--ink-main);">${adv.color}</strong>，有利方位偏<strong style="color: var(--ink-main);">${adv.dir}</strong>，適合結合<strong style="color: var(--ink-main);">${adv.career}</strong>等領域發揮所長。
+    </p>
+  `;
+
+  renderBaziChartOnly();
+
+  document.getElementById('dayunStartInfo').textContent =
+    `${bazi.dayun.forward ? '順排大運' : '逆排大運'}・約 ${bazi.dayun.startAge} 歲起運`;
+
+  const dyGrid = document.getElementById('dayunGrid');
+  dyGrid.innerHTML = '';
+  bazi.dayun.list.forEach((dy, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `dayun-card text-center p-2.5 rounded-xl ${idx === state.selectedDayunIdx ? 'active' : ''}`;
+    btn.innerHTML = `
+      <div class="text-[11px]" style="color: var(--ink-muted);">${dy.ageFrom}–${dy.ageTo}歲</div>
+      <div class="font-serif-tc text-xl font-black my-0.5 tracking-wide">
+        <span class="${ELEMENT_CLASS[dy.stemEl]}">${STEMS[dy.stem]}</span><span class="${ELEMENT_CLASS[dy.branchEl]}">${BRANCHES[dy.branch]}</span>
+      </div>
+      <div class="text-[11px] font-semibold" style="color: var(--ink-secondary);">${dy.tenGod}</div>
+      <div class="text-[10px]" style="color: var(--ink-muted);">${dy.yearFrom}年</div>
+    `;
+    btn.addEventListener('click', () => {
+      state.selectedDayunIdx = idx;
+      state.selectedLiunianYear = (2026 >= dy.yearFrom && 2026 <= dy.yearTo) ? 2026 : dy.yearFrom;
+      renderBazi();
+    });
+    dyGrid.appendChild(btn);
+  });
+
+  const curDy = bazi.dayun.list[state.selectedDayunIdx];
+  if (state.selectedLiunianYear < curDy.yearFrom || state.selectedLiunianYear > curDy.yearTo) {
+    state.selectedLiunianYear = (2026 >= curDy.yearFrom && 2026 <= curDy.yearTo) ? 2026 : curDy.yearFrom;
+  }
+
+  document.getElementById('liunianHeading').textContent =
+    `「${curDy.ganzhi}」大運（${curDy.ageFrom}–${curDy.ageTo}歲）對應流年（點擊查看逐年詳解）：`;
+
+  const lnGrid = document.getElementById('liunianGrid');
+  lnGrid.innerHTML = '';
+  for (let i = 0; i < 10; i++) {
+    const y = curDy.yearFrom + i;
+    const ys = mod(y - 4, 10);
+    const yb = mod(y - 4, 12);
+    const isNow = y === 2026;
+    const isSel = y === state.selectedLiunianYear;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `liunian-btn p-2.5 rounded-xl text-center ${isSel ? 'active' : ''}`;
+    card.innerHTML = `
+      <div class="text-[10px] ${isNow || isSel ? 'font-bold' : ''}" style="color: ${isSel ? 'var(--accent-red)' : (isNow ? 'var(--accent-gold)' : 'var(--ink-muted)')};">${y}年${isNow ? '・今年' : ''}</div>
+      <div class="font-serif-tc text-base font-bold my-0.5">
+        <span class="${ELEMENT_CLASS[STEM_ELEMENTS[ys]]}">${STEMS[ys]}</span><span class="${ELEMENT_CLASS[BRANCH_ELEMENTS[yb]]}">${BRANCHES[yb]}</span>
+      </div>
+      <div class="text-[10px] font-semibold">
+        <span class="${ELEMENT_CLASS[STEM_ELEMENTS[ys]]}">${STEM_ELEMENTS[ys]}</span><span class="${ELEMENT_CLASS[BRANCH_ELEMENTS[yb]]}">${BRANCH_ELEMENTS[yb]}</span>
+      </div>
+      <div class="text-[10px]" style="color: var(--ink-muted);">${curDy.ageFrom + i}歲・${getTenGod(bazi.dayMaster.stem, ys)}</div>
+    `;
+    card.addEventListener('click', () => {
+      state.selectedLiunianYear = y;
+      renderBazi();
+    });
+    lnGrid.appendChild(card);
+  }
+
+  renderDayunLiunianAnalysis();
+}
+
+// ============================================================================
+// 8. RENDER SYNTHESIS ANALYSIS (TAB 3)
+// ============================================================================
+function renderAnalysis() {
+  const { bazi, ziwei } = state.computed;
+  const dm = bazi.dayMaster;
+  const dmProf = DAY_MASTER_PROFILE[dm.char];
+  const favAdv = ELEMENT_ADVICE[dm.favorable[0]];
+
+  const getPalaceByName = name => ziwei.palaces.find(p => p.name === name);
+  const getStarsText = p => {
+    if (p.majorStars.length) return p.majorStars.map(s => `${s.name}(${s.brightness}${s.sihua ? '・化' + s.sihua : ''})`).join('、');
+    const opp = ziwei.palaces[mod(p.branch + 6, 12)];
+    return `空宮（借對宮：${opp.majorStars.map(s => s.name).join('、')}）`;
+  };
+  const getFirstStarDesc = p => {
+    const list = p.majorStars.length ? p.majorStars : ziwei.palaces[mod(p.branch + 6, 12)].majorStars;
+    return list.map(s => `<strong style="color: var(--ink-main);">${s.name}</strong>：${STAR_DESC[s.name]}`).join('<br/>');
+  };
+
+  const pMing = getPalaceByName('命宮');
+  const pGuan = getPalaceByName('官祿');
+  const pCai  = getPalaceByName('財帛');
+  const pFuqi = getPalaceByName('夫妻');
+  const flowPalace = ziwei.palaces[mod(2026 - 4, 12)];
+
+  const cards = [
+    {
+      icon: 'user-round',
+      accentBar: 'var(--accent-red)',
+      iconStyle: 'background: var(--accent-red-soft); color: var(--accent-red);',
+      title: '核心性格與天賦底色',
+      subtitle: `八字 ${dmProf.title} × 紫微命宮 ${getStarsText(pMing)}`,
+      body: `<p class="mb-2.5">${dmProf.desc}</p><p>${getFirstStarDesc(pMing)}</p>`
+    },
+    {
+      icon: 'briefcase',
+      accentBar: 'var(--el-water)',
+      iconStyle: 'background: var(--el-water-bg); color: var(--el-water);',
+      title: '事業方向與發展策略',
+      subtitle: `紫微官祿宮 ${getStarsText(pGuan)} × 喜用五行「${dm.favorable.join('、')}」`,
+      body: `<p class="mb-2.5">${getFirstStarDesc(pGuan)}</p><p>配合八字<strong style="color: var(--ink-main);">${dm.strength}</strong>格局，事業上宜多往<strong style="color: var(--ink-main);">${favAdv.career}</strong>相關領域布局，有利於將天賦轉化為長期成果。</p>`
+    },
+    {
+      icon: 'coins',
+      accentBar: 'var(--accent-gold)',
+      iconStyle: 'background: var(--accent-gold-soft); color: var(--accent-gold);',
+      title: '財富觀念與資源累積',
+      subtitle: `紫微財帛宮 ${getStarsText(pCai)}`,
+      body: `<p class="mb-2.5">${getFirstStarDesc(pCai)}</p><p>身宮落於<strong style="color: var(--ink-main);">${ziwei.shenPalaceName}</strong>，代表中年後人生重心與成就感將特別聚焦於「${ziwei.shenPalaceName}」相關事務，提早規劃更能累積複利。</p>`
+    },
+    {
+      icon: 'heart-handshake',
+      accentBar: 'var(--accent-jade)',
+      iconStyle: 'background: var(--accent-jade-soft); color: var(--accent-jade);',
+      title: '感情互動與 2026 丙午流年提示',
+      subtitle: `夫妻宮 ${getStarsText(pFuqi)}・2026流命在${flowPalace.branchChar}宮（原盤${flowPalace.name}）`,
+      body: `<p class="mb-2.5">${getFirstStarDesc(pFuqi)}</p><p>2026 丙午流年命宮疊合原盤<strong style="color: var(--ink-main);">${flowPalace.name}</strong>，今年課題與機遇將特別圍繞在「${PALACE_GUIDE[flowPalace.name].replace('。','')}」，適合把握節奏、穩健推進。</p>`
+    }
+  ];
+
+  document.getElementById('analysisContainer').innerHTML = cards.map(c => `
+    <article class="ornate-card rounded-2xl overflow-hidden flex flex-col">
+      <div class="h-1 w-full" style="background: ${c.accentBar};"></div>
+      <div class="p-4 sm:p-5 space-y-3 flex-1">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="${c.iconStyle}">
+            <i data-lucide="${c.icon}" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-serif-tc text-base font-bold" style="color: var(--ink-main);">${c.title}</h3>
+            <p class="text-xs mt-0.5 leading-snug" style="color: var(--ink-muted);">${c.subtitle}</p>
+          </div>
+        </div>
+        <div class="text-sm leading-relaxed pt-3" style="color: var(--ink-secondary); border-top: 1px dashed var(--border-warm);">
+          ${c.body}
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  renderAnalysisLuckTimeline();
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderAnalysisLuckTimeline() {
+  const { bazi, ziwei } = state.computed;
+  const dm = bazi.dayMaster;
+  const dyList = bazi.dayun.list;
+  const selIdx = Math.min(state.analysisDayunIdx, dyList.length - 1);
+  const activeDy = dyList[selIdx];
+
+  const getPalaceStarsShort = p => {
+    if (p.majorStars.length) return p.majorStars.map(s => s.name).join('・');
+    const opp = ziwei.palaces[mod(p.branch + 6, 12)];
+    return `借${opp.majorStars.map(s => s.name).join('・')}`;
+  };
+
+  const findZwDaxianForAge = age => {
+    return ziwei.palaces.find(p => age >= p.daxianFrom && age <= p.daxianTo) || ziwei.palaces[ziwei.mingBranch];
+  };
+
+  const starsHtml = n => '★'.repeat(n) + '<span style="opacity:0.25;">' + '★'.repeat(5 - n) + '</span>';
+
+  // 8 Da Yun Cards (Bazi Da Yun x Zi Wei Da Xian)
+  const dayunCardsHtml = dyList.map((dy, idx) => {
+    const isAct = idx === selIdx;
+    const midAge = Math.round((dy.ageFrom + dy.ageTo) / 2);
+    const zwDx = findZwDaxianForAge(midAge);
+    const rating = evaluateLuckRating(dy.stemEl, dy.branchEl, dm);
+    const guide = TEN_GOD_LUCK_GUIDE[dy.tenGod];
+    const isCurrentDecade = (2026 >= dy.yearFrom && 2026 <= dy.yearTo);
+
+    return `
+      <button type="button" data-adyidx="${idx}" class="analysis-dy-btn text-left p-3.5 rounded-xl transition flex flex-col justify-between space-y-2"
+        style="${isAct
+          ? 'border: 1.5px solid var(--accent-red); background: var(--accent-red-soft); box-shadow: 0 4px 14px rgba(168,50,40,0.14);'
+          : 'border: 1px solid var(--border-warm); background: var(--bg-subtle);'}">
+        <div class="space-y-1.5 w-full">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] font-bold" style="color: ${isAct ? 'var(--accent-red)' : 'var(--ink-muted)'};">
+              ${dy.ageFrom}–${dy.ageTo}歲${isCurrentDecade ? '・當前' : ''}
+            </span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full font-bold" style="${rating.style}">${rating.label.split('・')[0]}</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-1">
+            <div class="font-serif-tc text-xl font-black">
+              <span class="${ELEMENT_CLASS[dy.stemEl]}">${STEMS[dy.stem]}</span><span class="${ELEMENT_CLASS[dy.branchEl]}">${BRANCHES[dy.branch]}</span>
+            </div>
+            <span class="text-xs font-semibold" style="color: var(--ink-secondary);">${dy.tenGod}</span>
+          </div>
+          <div class="text-[10px]" style="color: var(--ink-muted);">${dy.yearFrom}–${dy.yearTo}年</div>
+        </div>
+        <div class="pt-2 space-y-1 w-full" style="border-top: 1px dashed var(--border-warm);">
+          <div class="text-[11px] font-bold truncate" style="color: var(--ink-main);">${guide.theme}</div>
+          <div class="text-[10px] truncate" style="color: var(--accent-gold);">紫微大限：${zwDx.name}（${getPalaceStarsShort(zwDx)}）</div>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  // Selected Da Yun Dual-System Synthesis Banner
+  const activeMidAge = Math.round((activeDy.ageFrom + activeDy.ageTo) / 2);
+  const activeZwDx = findZwDaxianForAge(activeMidAge);
+  const activeDyRating = evaluateLuckRating(activeDy.stemEl, activeDy.branchEl, dm);
+  const activeDyGuide = TEN_GOD_LUCK_GUIDE[activeDy.tenGod];
+  const activeDyRels = analyzeBranchRelations(activeDy.branch, bazi.pillars);
+
+  // 10 Individual Years (Bazi Liu Nian x Zi Wei Flow Year)
+  const yearsHtml = [];
+  for (let i = 0; i < 10; i++) {
+    const y = activeDy.yearFrom + i;
+    const age = activeDy.ageFrom + i;
+    const ys = mod(y - 4, 10);
+    const yb = mod(y - 4, 12);
+    const yStemEl = STEM_ELEMENTS[ys];
+    const yBranchEl = BRANCH_ELEMENTS[yb];
+    const yTenGod = getTenGod(dm.stem, ys);
+    const yRating = evaluateLuckRating(yStemEl, yBranchEl, dm);
+    const yGuide = TEN_GOD_LUCK_GUIDE[yTenGod];
+
+    // Zi Wei Flow Year palace & 4 transformations
+    const zwFyPalace = ziwei.palaces[yb];
+    const zwFyEff = zwFyPalace.majorStars.length ? zwFyPalace.majorStars : ziwei.palaces[mod(yb + 6, 12)].majorStars;
+    const zwFySihua = SIHUA_TABLE[ys];
+    const zwFyTip = zwFyEff[0] && ZW_ANNUAL_STAR_TIPS[zwFyEff[0].name] ? ZW_ANNUAL_STAR_TIPS[zwFyEff[0].name].ming : '';
+
+    // Tags: 今年 / 歲運併臨 / 值太歲 / 沖太歲
+    const tags = [];
+    if (y === 2026) tags.push(`<span class="px-1.5 py-0.5 rounded text-[10px] font-bold text-white" style="background: var(--accent-red);">今年</span>`);
+    if (ys === activeDy.stem && yb === activeDy.branch) tags.push(`<span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="background: var(--accent-red-soft); color: var(--accent-red);">歲運併臨</span>`);
+    if (yb === bazi.pillars[0].branch) tags.push(`<span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="background: var(--accent-gold-soft); color: var(--accent-gold);">本命年</span>`);
+    else if (BRANCH_CLASH_MAP[yb] === bazi.pillars[0].branch) tags.push(`<span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="background: var(--accent-red-soft); color: var(--accent-red);">沖太歲</span>`);
+
+    yearsHtml.push(`
+      <div class="p-3.5 rounded-xl space-y-2 flex flex-col justify-between"
+        style="${y === 2026 ? 'border: 1.5px solid var(--accent-red); background: var(--accent-red-soft);' : 'border: 1px solid var(--border-soft); background: var(--bg-subtle);'}">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pb-1.5" style="border-bottom: 1px dashed var(--border-warm);">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-serif-tc text-base font-black" style="color: var(--ink-main);">
+                ${y} <span class="${ELEMENT_CLASS[yStemEl]}">${STEMS[ys]}</span><span class="${ELEMENT_CLASS[yBranchEl]}">${BRANCHES[yb]}</span>
+              </span>
+              <span class="text-[11px]" style="color: var(--ink-muted);">${age}歲・${ANIMALS[yb]}年・<span class="${ELEMENT_CLASS[yStemEl]} font-bold">${yStemEl}</span><span class="${ELEMENT_CLASS[yBranchEl]} font-bold">${yBranchEl}</span></span>
+              ${tags.join('')}
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="${yRating.style}">${yRating.label.split('・')[0]} ${starsHtml(yRating.stars)}</span>
+          </div>
+
+          <div class="space-y-1.5 text-xs">
+            <div>
+              <span class="font-bold" style="color: var(--accent-red);">【八字・${yTenGod}】</span>
+              <span style="color: var(--ink-secondary);">${yGuide.liunian}</span>
+            </div>
+            <div>
+              <span class="font-bold" style="color: var(--accent-gold);">【紫微・流命${zwFyPalace.name}（${getPalaceStarsShort(zwFyPalace)}）】</span>
+              <span style="color: var(--ink-secondary);">${zwFyTip}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-1.5 flex flex-wrap items-center justify-between gap-1 text-[10px]" style="border-top: 1px solid var(--border-soft); color: var(--ink-muted);">
+          <span>年四化：${zwFySihua[0]}祿・${zwFySihua[1]}權・${zwFySihua[2]}科・${zwFySihua[3]}忌</span>
+          <button type="button" data-jumpflowyear="${y}" class="analysis-jump-fy font-semibold underline hover:opacity-80" style="color: var(--accent-red);">
+            查看紫微流年盤 →
+          </button>
+        </div>
+      </div>
+    `);
+  }
+
+  const wrap = document.getElementById('analysisLuckTimeline');
+  wrap.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3" style="border-bottom: 1px dashed var(--border-warm);">
+      <div class="flex items-center gap-2.5">
+        <span class="w-1.5 h-5 rounded-full" style="background: linear-gradient(180deg, var(--accent-red), var(--accent-gold));"></span>
+        <div>
+          <h3 class="font-serif-tc text-base sm:text-lg font-bold" style="color: var(--ink-main);">各階段大運與流年雙系統綜合解析</h3>
+          <p class="text-xs" style="color: var(--ink-muted);">點擊任一階段大運卡片，即時對照八字大運、紫微大限與該十年逐年運勢</p>
+        </div>
+      </div>
+      <span class="text-xs font-medium px-3 py-1 rounded-full surface-subtle" style="color: var(--ink-secondary);">
+        共 8 步大運・涵蓋 ${dyList[0].ageFrom}–${dyList[dyList.length - 1].ageTo} 歲
+      </span>
+    </div>
+
+    <!-- All 8 Da Yun Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      ${dayunCardsHtml}
+    </div>
+
+    <!-- Active Da Yun Combined Summary -->
+    <div class="p-4 rounded-xl space-y-2" style="background: var(--bg-card); border: 1px solid var(--border-gold);">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md text-xs font-bold text-white" style="background: var(--accent-red);">所選階段</span>
+          <span class="font-serif-tc text-base font-black" style="color: var(--ink-main);">
+            ${activeDy.ganzhi}大運（${activeDy.ageFrom}–${activeDy.ageTo}歲 / ${activeDy.yearFrom}–${activeDy.yearTo}年）
+          </span>
+          <span class="text-xs font-semibold" style="color: var(--accent-gold);">× 紫微大限「${activeZwDx.name}」（${getPalaceStarsShort(activeZwDx)}）</span>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="${activeDyRating.style}">${activeDyRating.label}</span>
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        <strong style="color: var(--ink-main);">十年總論（${activeDyGuide.theme}）：</strong>${activeDyGuide.dayun} ${activeDyRating.note}
+        紫微大限行至<strong>${activeZwDx.name}</strong>，此階段人生重心與突破口將聚焦於「${PALACE_GUIDE[activeZwDx.name].replace('。','')}」。
+      </p>
+      ${activeDyRels.length ? `<div class="text-xs pt-1" style="color: var(--ink-muted);">⚡ 原局互動：${activeDyRels.map(r => r.text).join(' ')}</div>` : ''}
+    </div>
+
+    <!-- 10 Annual Cards Inside Selected Da Yun -->
+    <div class="space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-1">
+        <h4 class="text-xs sm:text-sm font-bold" style="color: var(--ink-main);">
+          ${activeDy.ganzhi}大運・逐年流年綜合解析（${activeDy.yearFrom}–${activeDy.yearTo}）
+        </h4>
+        <span class="text-[11px]" style="color: var(--ink-muted);">八字十神喜忌 × 紫微流年命宮與四化</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${yearsHtml.join('')}
+      </div>
+    </div>
+  `;
+
+  wrap.querySelectorAll('.analysis-dy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.analysisDayunIdx = Number(btn.dataset.adyidx);
+      renderAnalysisLuckTimeline();
+    });
+  });
+
+  wrap.querySelectorAll('.analysis-jump-fy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetYear = Number(btn.dataset.jumpflowyear);
+      const fySel = document.getElementById('zwFlowYear');
+      if (!Array.from(fySel.options).some(o => Number(o.value) === targetYear)) {
+        const opt = document.createElement('option');
+        opt.value = targetYear;
+        opt.textContent = `${targetYear} ${STEMS[mod(targetYear - 4, 10)]}${BRANCHES[mod(targetYear - 4, 12)]}年`;
+        fySel.appendChild(opt);
+      }
+      state.zwFlowYear = targetYear;
+      fySel.value = targetYear;
+      state.zwScope = 'liunian';
+      document.querySelectorAll('.zw-scope-btn').forEach(b => b.classList.toggle('active', b.dataset.zwscope === 'liunian'));
+      renderZiWei();
+      switchTab('ziwei');
+      showToast(`已切換至 ${targetYear} 年紫微流年盤`);
+    });
+  });
+
+  if (window.lucide) lucide.createIcons();
+}
+
+// ============================================================================
+// 9. HELPERS & EVENT LISTENERS
+// ============================================================================
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.remove('hidden');
+  t.classList.add('toast-enter');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.classList.add('hidden'); }, 2400);
+}
+
+const STORAGE_KEY = 'tianji_saved_charts_v1';
+
+function loadSavedRecords() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveRecordsList(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 12)));
+  } catch (e) {
+    // Ignore storage quota or sandbox restrictions
+  }
+}
+
+function renderSavedRecords() {
+  const list = loadSavedRecords();
+  const wrap = document.getElementById('savedRecordsWrap');
+  const container = document.getElementById('savedRecordsList');
+  if (!list.length) {
+    wrap.classList.add('hidden');
+    wrap.classList.remove('flex');
+    return;
+  }
+  wrap.classList.remove('hidden');
+  wrap.classList.add('flex');
+  container.innerHTML = '';
+  list.forEach((rec, idx) => {
+    const chip = document.createElement('div');
+    chip.className = 'inline-flex items-center rounded-full overflow-hidden';
+    chip.style.cssText = 'background: var(--bg-subtle); border: 1px solid var(--border-warm);';
+
+    const loadBtn = document.createElement('button');
+    loadBtn.type = 'button';
+    loadBtn.className = 'px-2.5 py-1 hover:opacity-80 font-medium';
+    loadBtn.style.color = 'var(--ink-main)';
+    loadBtn.textContent = `${rec.name} (${rec.year}/${rec.month}/${rec.day})`;
+    loadBtn.addEventListener('click', () => {
+      state.name = rec.name;
+      state.gender = rec.gender;
+      state.calType = rec.calType;
+      state.year = rec.year;
+      state.month = rec.month;
+      state.day = rec.day;
+      state.isLeap = Boolean(rec.isLeap);
+      state.hourIdx = rec.hourIdx;
+      syncFormFromState();
+      runCalculation();
+      showToast(`已載入「${rec.name}」的命盤`);
+    });
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'px-1.5 py-1 hover:text-red-600';
+    delBtn.style.color = 'var(--ink-muted)';
+    delBtn.title = '刪除此紀錄';
+    delBtn.textContent = '×';
+    delBtn.addEventListener('click', () => {
+      const updated = loadSavedRecords().filter((_, i) => i !== idx);
+      saveRecordsList(updated);
+      renderSavedRecords();
+      showToast('已移除該筆命盤紀錄');
+    });
+
+    chip.appendChild(loadBtn);
+    chip.appendChild(delBtn);
+    container.appendChild(chip);
+  });
+}
+
+function saveCurrentRecord() {
+  const list = loadSavedRecords();
+  const entry = {
+    name: state.name || '命主',
+    gender: state.gender,
+    calType: state.calType,
+    year: state.year,
+    month: state.month,
+    day: state.day,
+    isLeap: state.isLeap,
+    hourIdx: state.hourIdx
+  };
+  const deduped = list.filter(r => !(r.name === entry.name && r.year === entry.year && r.month === entry.month && r.day === entry.day && r.hourIdx === entry.hourIdx));
+  deduped.unshift(entry);
+  saveRecordsList(deduped);
+  renderSavedRecords();
+  showToast(`已將「${entry.name}」儲存至本機紀錄`);
+}
+
+function shareChartLink() {
+  const params = new URLSearchParams({
+    name: state.name || '命主',
+    g: state.gender === 'male' ? 'm' : 'f',
+    cal: state.calType,
+    y: String(state.year),
+    m: String(state.month),
+    d: String(state.day),
+    h: String(state.hourIdx),
+    leap: state.isLeap ? '1' : '0'
+  });
+  let shareText = '';
+  const isHttp = window.location && /^https?:/.test(window.location.protocol);
+  if (isHttp) {
+    shareText = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+  } else {
+    shareText = `?${params.toString()}`;
+  }
+
+  const doneMsg = isHttp ? '已複製專屬分享連結，傳給親友即可直接開啟此命盤' : '已複製排盤參數（部署至公開網址後即可直接分享連結）';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareText).then(() => showToast(doneMsg)).catch(() => fallbackCopy(shareText));
+  } else {
+    fallbackCopy(shareText);
+  }
+}
+
+function applyUrlParamsIfPresent() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has('y') || !params.has('m') || !params.has('d')) return;
+    const y = Number(params.get('y'));
+    const m = Number(params.get('m'));
+    const d = Number(params.get('d'));
+    if (y >= 1920 && y <= 2040 && m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+      state.year = y;
+      state.month = m;
+      state.day = d;
+      if (params.get('name')) state.name = params.get('name').slice(0, 20);
+      if (params.get('g') === 'm' || params.get('g') === 'f') state.gender = params.get('g') === 'm' ? 'male' : 'female';
+      if (params.get('cal') === 'solar' || params.get('cal') === 'lunar') state.calType = params.get('cal');
+      const h = Number(params.get('h'));
+      if (!Number.isNaN(h) && h >= 0 && h < HOUR_OPTIONS.length) state.hourIdx = h;
+      state.isLeap = params.get('leap') === '1';
+    }
+  } catch (e) {
+    // Ignore malformed query params
+  }
+}
+
+function copySummary() {
+  const { solar, lunar, hourOpt, bazi, ziwei } = state.computed;
+  const pStr = bazi.pillars.map(p => `${p.title}:${p.stemChar}${p.branchChar}`).join('｜');
+  const mingP = ziwei.palaces[ziwei.mingBranch];
+  const text = [
+    `【天機命理館・命盤摘要】`,
+    `姓名：${state.name || '命主'}（${ziwei.yinYangGender}・${ziwei.bureau.name}）`,
+    `國曆：${solar.year}/${solar.month}/${solar.day} ${hourOpt.label}`,
+    `農曆：${STEMS[ziwei.yStem]}${BRANCHES[ziwei.yBranch]}年 ${lunar.isLeap ? '閏' : ''}${LUNAR_MONTH_NAMES[lunar.month]}月${LUNAR_DAY_NAMES[lunar.day]}`,
+    `八字四柱：${pStr}`,
+    `日主：${bazi.dayMaster.char}${bazi.dayMaster.el}（${bazi.dayMaster.strength}，喜用：${bazi.dayMaster.favorable.join('、')}）`,
+    `紫微命宮（${mingP.stemChar}${mingP.branchChar}）：${mingP.majorStars.map(s => s.name + '(' + s.brightness + ')').join('、') || '空宮'}`,
+    `生年四化：${ziwei.sihuaSummary.join('、')}`
+  ].join('\n');
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('已複製八字與紫微命盤摘要')).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('已複製八字與紫微命盤摘要'); }
+  catch (e) { showToast('複製失敗，請手動選取'); }
+  document.body.removeChild(ta);
+}
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  });
+  ['ziwei', 'bazi', 'analysis'].forEach(id => {
+    document.getElementById(`panel-${id}`).classList.toggle('hidden', id !== tab);
+  });
+  if (tab === 'bazi' && state.wuxingChart) {
+    state.wuxingChart.resize();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  applyUrlParamsIfPresent();
+  initDropdowns();
+  syncFormFromState();
+  runCalculation();
+  renderSavedRecords();
+  if (window.lucide) lucide.createIcons();
+
+  document.getElementById('btnSaveRecord').addEventListener('click', saveCurrentRecord);
+  document.getElementById('btnShareLink').addEventListener('click', shareChartLink);
+  document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+  // Theme toggle
+  document.getElementById('btnThemeToggle').addEventListener('click', () => {
+    applyTheme(state.theme === 'light' ? 'dark' : 'light');
+    showToast(state.theme === 'dark' ? '已切換至「玄夜星盤」深色模式' : '已切換至「宣紙素雅」淺色模式');
+  });
+
+  // Gender toggle
+  document.getElementById('genderMale').addEventListener('click', () => {
+    state.gender = 'male'; syncFormFromState(); runCalculation();
+  });
+  document.getElementById('genderFemale').addEventListener('click', () => {
+    state.gender = 'female'; syncFormFromState(); runCalculation();
+  });
+
+  // Calendar type toggle
+  document.getElementById('calSolar').addEventListener('click', () => {
+    if (state.calType === 'solar') return;
+    const s = lunarToSolar(state.year, state.month, state.day, state.isLeap);
+    state.calType = 'solar'; state.year = s.year; state.month = s.month; state.day = s.day; state.isLeap = false;
+    syncFormFromState(); runCalculation();
+  });
+  document.getElementById('calLunar').addEventListener('click', () => {
+    if (state.calType === 'lunar') return;
+    const l = solarToLunar(state.year, state.month, state.day);
+    state.calType = 'lunar'; state.year = l.year; state.month = l.month; state.day = l.day; state.isLeap = l.isLeap;
+    syncFormFromState(); runCalculation();
+  });
+
+  document.getElementById('inputYear').addEventListener('change', e => {
+    state.year = Number(e.target.value); populateDayOptions();
+  });
+  document.getElementById('inputMonth').addEventListener('change', e => {
+    state.month = Number(e.target.value); populateDayOptions();
+  });
+  document.getElementById('inputDay').addEventListener('change', e => {
+    state.day = Number(e.target.value);
+  });
+  document.getElementById('inputHour').addEventListener('change', e => {
+    state.hourIdx = Number(e.target.value);
+  });
+  document.getElementById('inputLeap').addEventListener('change', e => {
+    state.isLeap = e.target.checked;
+  });
+
+  document.getElementById('birthForm').addEventListener('submit', e => {
+    e.preventDefault();
+    state.name = document.getElementById('inputName').value.trim() || '命主';
+    state.year = Number(document.getElementById('inputYear').value);
+    state.month = Number(document.getElementById('inputMonth').value);
+    state.day = Number(document.getElementById('inputDay').value);
+    state.hourIdx = Number(document.getElementById('inputHour').value);
+    state.isLeap = document.getElementById('inputLeap').checked;
+    runCalculation();
+    showToast('命盤已更新');
+  });
+
+  document.getElementById('zwFlowYear').addEventListener('change', e => {
+    state.zwFlowYear = Number(e.target.value);
+    renderZiWei();
+  });
+
+  document.querySelectorAll('.zw-scope-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.zwScope = btn.dataset.zwscope;
+      document.querySelectorAll('.zw-scope-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderZiWei();
+    });
+  });
+
+  document.querySelectorAll('.zw-view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.zwViewMode = btn.dataset.zwview;
+      document.querySelectorAll('.zw-view-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderZiWei();
+    });
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      state.calType = 'solar'; state.isLeap = false;
+      if (p === 'default') {
+        state.name = '林清雅'; state.gender = 'female'; state.year = 1995; state.month = 8; state.day = 18; state.hourIdx = 5;
+      } else if (p === 'male1988') {
+        state.name = '陳柏宇'; state.gender = 'male'; state.year = 1988; state.month = 3; state.day = 24; state.hourIdx = 6;
+      } else if (p === 'now') {
+        const now = new Date();
+        const h = now.getHours();
+        const hIdx = h === 23 ? 12 : Math.floor((h + 1) / 2);
+        state.name = '當下即時盤'; state.gender = 'male';
+        state.year = now.getFullYear(); state.month = now.getMonth() + 1; state.day = now.getDate(); state.hourIdx = hIdx;
+      }
+      syncFormFromState();
+      runCalculation();
+      showToast(`已載入「${state.name}」`);
+    });
+  });
+
+  document.getElementById('btnRandom').addEventListener('click', () => {
+    const namesF = ['蘇沐晴','林語柔','許知夏','張芸熙'];
+    const namesM = ['周承翰','吳宇軒','蔡明哲','楊景堯'];
+    const isMale = Math.random() > 0.5;
+    state.gender = isMale ? 'male' : 'female';
+    state.name = isMale ? namesM[Math.floor(Math.random() * namesM.length)] : namesF[Math.floor(Math.random() * namesF.length)];
+    state.calType = 'solar'; state.isLeap = false;
+    state.year = 1970 + Math.floor(Math.random() * 45);
+    state.month = 1 + Math.floor(Math.random() * 12);
+    state.day = 1 + Math.floor(Math.random() * 28);
+    state.hourIdx = Math.floor(Math.random() * 12);
+    syncFormFromState();
+    runCalculation();
+    showToast(`已隨機產生「${state.name}」命盤`);
+  });
+
+  document.getElementById('btnCopySummary').addEventListener('click', copySummary);
+});
+</script>
+</body>
+</html>
